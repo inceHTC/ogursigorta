@@ -127,7 +127,7 @@ Sitede analitik veya reklam çerezi yoktur. Bildirim yalnızca bilgilendirir. Go
 
 ## Deploy (Netlify)
 
-1. Netlify'da **Add new site → Import an existing project** ile GitHub'daki `inceHTC/ogur` deposunu seçin.
+1. Netlify'da **Add new site → Import an existing project** ile GitHub'daki `inceHTC/ogursigorta` deposunu seçin.
 2. Build ayarları `netlify.toml` dosyasından okunur (komut `npm run build`, Node 22). Ekranda değiştirmeyin.
 3. **Site configuration → Environment variables** altına `.env.example`'daki değişkenleri girin. En az `NEXT_PUBLIC_SITE_URL` gerekir. Formun e-posta göndermesi için `RESEND_API_KEY`, `QUOTE_TO_EMAIL` ve `QUOTE_FROM_EMAIL` de gerekir; bunlar yoksa canlıda form hata verir.
 4. Deploy sonrası önizleme adresinde (`*.netlify.app`) özellikle şunları kontrol edin: hizmet ve rehber sayfaları, bilinmeyen adreslerin 404 dönmesi (`src/proxy.ts`), teklif formunun gönderimi.
