@@ -3,6 +3,8 @@ import { Breadcrumbs, type Crumb } from "@/components/layout/breadcrumbs"
 import { CtaBand } from "@/components/sections/cta-band"
 import { Reveal } from "@/components/motion/reveal"
 import { Container } from "@/components/ui/container"
+import { JsonLd } from "@/components/ui/json-ld"
+import { site } from "@/content/site"
 import { guideCategories, guidePage, type Article } from "@/content/guide"
 import { cn } from "@/lib/utils"
 import { ArticleCard } from "./article-card"
@@ -28,6 +30,19 @@ export function GuideListing({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: title,
+          itemListElement: articles.map((a, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${site.url}/rehber/${a.slug}`,
+            name: a.title,
+          })),
+        }}
+      />
       <section
         aria-labelledby="sayfa-baslik"
         className="hero relative isolate overflow-hidden bg-surface"

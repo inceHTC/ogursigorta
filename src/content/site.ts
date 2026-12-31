@@ -22,6 +22,13 @@ export const site = {
     "iş yeri sigortası",
     "seyahat sağlık sigortası",
   ],
+  /**
+   * Arama motorlarından gizle (önizleme ortamları için). Netlify/Vercel önizlemesinde
+   * SITE_NOINDEX=1 tanımlayın; gerçek domainde tanımlamayın.
+   */
+  noindex: process.env.SITE_NOINDEX === "1",
+  /** Sitemap'teki genel güncelleme tarihi; içerik değişince güncelleyin */
+  updated: "2026-12-31",
   /** Eski sitede "1990'dan bu yana" yazıyor. Müşteriyle doğrulanmalı. */
   foundingYear: 1990,
 } as const

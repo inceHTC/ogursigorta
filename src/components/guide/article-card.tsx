@@ -1,24 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, CalendarDays, Clock } from "lucide-react"
-import { categoryOf, formatDate, readingMinutes, type Article } from "@/content/guide"
+import { ArrowUpRight } from "lucide-react"
+import { categoryOf, type Article } from "@/content/guide"
 import { cn } from "@/lib/utils"
-
-/** Tarih ve okuma süresi satırı */
-export function ArticleMeta({ article, className }: { article: Article; className?: string }) {
-  return (
-    <p className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted", className)}>
-      <span className="inline-flex items-center gap-1.5">
-        <CalendarDays aria-hidden className="size-4" />
-        <time dateTime={article.updated}>{formatDate(article.updated)}</time>
-      </span>
-      <span className="inline-flex items-center gap-1.5">
-        <Clock aria-hidden className="size-4" />
-        {readingMinutes(article)} dk okuma
-      </span>
-    </p>
-  )
-}
 
 /** Rehber yazı kartı. `featured`: listenin başındaki büyük, yatay kart */
 export function ArticleCard({
@@ -77,8 +61,7 @@ export function ArticleCard({
         >
           {featured ? article.lead : article.description}
         </p>
-        <div className="mt-auto flex items-end justify-between gap-4 pt-6">
-          <ArticleMeta article={article} />
+        <div className="mt-auto flex items-end justify-end gap-4 pt-6">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-ink ring-1 ring-line transition-colors group-hover:bg-brand group-hover:text-white">
             <ArrowUpRight aria-hidden className="size-4" />
           </span>

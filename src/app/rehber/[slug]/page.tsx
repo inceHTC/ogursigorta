@@ -4,7 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowUpRight, ChevronDown, PenLine, ShieldCheck } from "lucide-react"
 import { ArticleBody } from "@/components/guide/article-body"
-import { ArticleCard, ArticleMeta } from "@/components/guide/article-card"
+import { ArticleCard } from "@/components/guide/article-card"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaBand } from "@/components/sections/cta-band"
 import { Button } from "@/components/ui/button"
@@ -115,7 +115,6 @@ export default async function ArticlePage({ params }: Props) {
             </h1>
             <p className="mt-6 max-w-3xl text-lead text-muted">{a.lead}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <ArticleMeta article={a} />
               <span className="inline-flex items-center gap-1.5 text-sm text-muted">
                 <PenLine aria-hidden className="size-4" />
                 {g.author}
@@ -125,7 +124,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[2rem] bg-stone sm:aspect-[21/9]">
             <Image
               src={a.image}
-              alt=""
+              alt={a.title}
               fill
               loading="eager"
               fetchPriority="high"

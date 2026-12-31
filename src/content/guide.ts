@@ -64,6 +64,11 @@ export const guideCategories: GuideCategory[] = [
     label: "Hasar işlemleri",
     description: "Kaza ve hasar anında adım adım yapılması gerekenler.",
   },
+  {
+    slug: "is-yeri",
+    label: "İş yeri",
+    description: "Dükkân, ofis ve depolar için iş yeri sigortası rehberleri.",
+  },
 ]
 
 export const guidePage = {
@@ -87,6 +92,85 @@ export const guidePage = {
 }
 
 export const articles: Article[] = [
+  {
+    slug: "is-yeri-sigortasi-sik-yapilan-hatalar",
+    title: "İş yeri sigortası yaptırırken en sık yapılan 6 hata",
+    description:
+      "Eksik bedel, unutulan stoklar, atlanan kâr kaybı ve deprem teminatı... İş yeri sigortasında hasar anında sürpriz yaşamamak için kaçınmanız gereken 6 hata.",
+    category: "is-yeri",
+    service: "is-yeri",
+    image: "/images/isyerisigorta.webp",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    lead: "Birçok işletme iş yeri sigortasını yaptırdığı için kendini güvende hisseder; asıl sürpriz ise hasar anında, ödemenin beklenenden düşük çıkmasıyla yaşanır. Dükkân, ofis ve depo sahiplerinin en sık yaptığı altı hatayı ve nasıl önleneceklerini derledik.",
+    body: [
+      { type: "h2", id: "eksik-bedel", text: "1. Değerleri eksik göstermek" },
+      {
+        type: "p",
+        text: "Primi düşürmek için bina, demirbaş ya da makineleri gerçek değerinin altında sigortalatmak en yaygın hatadır. Hasar anında sigorta şirketi, beyan edilen değer ile gerçek değeri karşılaştırır. Eksik sigorta varsa ödeme aynı oranda azalır; yani değerin yarısını beyan ettiyseniz, zararın da yaklaşık yarısını alırsınız.",
+      },
+      {
+        type: "note",
+        text: "Değerleri her yıl yenileme döneminde güncelleyin. Fiyatların hızla değiştiği dönemlerde eski bedellerle devam etmek, farkında olmadan eksik sigortalı kalmanız demektir.",
+      },
+      { type: "h2", id: "stok", text: "2. Stokları (emtiayı) unutmak ya da sabit göstermek" },
+      {
+        type: "p",
+        text: "Bina ve demirbaş sigortalanır, raflardaki mallar ise unutulur. Oysa yangın ya da su baskınında en büyük kayıp çoğu zaman emtiadır. Stok değeriniz sezona göre değişiyorsa, en yüksek döneme göre ya da dönemsel beyanla çalışan bir yapı kurmak gerekir.",
+      },
+      { type: "h2", id: "kar-kaybi", text: "3. Kâr kaybı teminatını atlamak" },
+      {
+        type: "p",
+        text: "Hasar sonrası iş yeri onarılana kadar geçen sürede kira, maaşlar ve diğer sabit giderler ödenmeye devam eder, ama gelir durur. Kâr kaybı (iş durması) teminatı bu süredeki gelir kaybını karşılar. Küçük işletmeler için bir hasarın asıl yıkıcı etkisi çoğu zaman buradadır.",
+      },
+      { type: "h2", id: "sorumluluk", text: "4. Üçüncü şahıs sorumluluğunu önemsememek" },
+      {
+        type: "p",
+        text: "İş yerinizde bir müşterinin kayıp düşmesi ya da tavandan düşen bir parçanın ziyaretçiye zarar vermesi, işletmeyi beklenmedik tazminat talepleriyle karşı karşıya bırakabilir. Üçüncü şahıs mali sorumluluk teminatı, iş yerinizde başkalarına verilen zararları güvenceye alır.",
+      },
+      { type: "h2", id: "deprem", text: "5. Deprem teminatını eklememek" },
+      {
+        type: "p",
+        text: "Zorunlu deprem sigortası DASK yalnızca konutları kapsar; iş yerleri DASK kapsamında değildir. Dükkân, ofis ve depoların deprem riski için iş yeri poliçesine ayrıca deprem teminatı eklenmesi gerekir. Türkiye'nin deprem gerçeği düşünüldüğünde bu teminat, poliçenin en kritik parçalarından biridir.",
+      },
+      { type: "h2", id: "beyan", text: "6. Güvenlik önlemlerini ve faaliyeti doğru beyan etmemek" },
+      {
+        type: "p",
+        text: "Alarm, kamera, yangın söndürme sistemi ya da kepenk gibi önlemler doğru beyan edildiğinde teklif fiyatına olumlu yansıyabilir. Faaliyet konusunun ya da riskin yanlış beyan edilmesi ise hasar anında ödemenin reddedilmesine veya azaltılmasına yol açabilir.",
+      },
+      { type: "h2", id: "ozet", text: "Hangi risk, hangi teminatla karşılanır?" },
+      {
+        type: "table",
+        head: ["Risk", "İlgili teminat"],
+        rows: [
+          ["Yangın, yıldırım, patlama", "Yangın (ana teminat)"],
+          ["Hırsızlık", "Hırsızlık teminatı"],
+          ["Deprem", "Deprem ek teminatı (DASK iş yerlerini kapsamaz)"],
+          ["Makine arızası", "Makine kırılması"],
+          ["Hasar sonrası gelir kaybı", "Kâr kaybı / iş durması"],
+          ["Ziyaretçiye verilen zarar", "Üçüncü şahıs mali sorumluluk"],
+        ],
+      },
+      {
+        type: "note",
+        text: "Kiracıysanız bina genellikle ev sahibinin sorumluluğundadır. Siz demirbaş, emtia ve ev sahibine karşı sorumluluğunuzu sigortalatmalısınız.",
+      },
+    ],
+    faq: [
+      {
+        q: "İş yeri sigortası zorunlu mu?",
+        a: "Çoğu iş yeri için zorunlu değildir. Ancak faaliyet alanına göre zorunlu sorumluluk sigortaları bulunabilir; hangilerinin gerektiğini birlikte belirleriz.",
+      },
+      {
+        q: "Sigorta bedelini nasıl belirlemeliyim?",
+        a: "Bina, demirbaş, makine ve emtiayı ayrı ayrı, güncel değerleriyle belirleyin. Emin değilseniz birlikte bir değer listesi çıkarabiliriz; eksik sigortanın önüne geçmenin en sağlam yolu budur.",
+      },
+      {
+        q: "Evden çalışıyorum, iş yeri sigortası gerekir mi?",
+        a: "Evde ticari faaliyet yürütüyorsanız konut sigortası iş ekipmanlarınızı ve ticari riskleri kapsamayabilir. Durumunuza uygun çözümü birlikte değerlendirelim.",
+      },
+    ],
+  },
   {
     slug: "hasarsizlik-indirimi-nedir",
     title: "Hasarsızlık indirimi nedir? Trafik sigortası ve kaskoda nasıl işler?",
@@ -176,7 +260,7 @@ export const articles: Article[] = [
       "Trafik sigortası zorunludur ve karşı tarafın zararını, kasko isteğe bağlıdır ve kendi aracınızı karşılar. İki poliçenin farklarını tablo ile anlattık.",
     category: "arac",
     service: "kasko-trafik",
-    image: "/images/kasko.webp",
+    image: "/images/kaskofark.webp",
     published: "2026-12-16",
     updated: "2026-12-16",
     lead: "Araç sahiplerinin en sık sorduğu soru: trafik sigortam varken kaskoya gerek var mı? Kısa cevap: iki poliçe farklı riskleri karşılar. Hangisinin neyi kapsadığını adım adım açıklıyoruz.",
@@ -245,7 +329,7 @@ export const articles: Article[] = [
       "DASK, depremin binanıza verdiği zararı karşılayan zorunlu sigortadır. Neyi kapsar, neyi kapsamaz, primi nasıl belirlenir ve konut sigortasıyla farkı nedir?",
     category: "konut-dask",
     service: "dask-konut",
-    image: "/images/dask.webp",
+    image: "/images/dasknedir.webp",
     published: "2026-12-12",
     updated: "2026-12-12",
     lead: "Türkiye bir deprem ülkesi ve DASK, ev sahiplerinin ilk güvencesidir. Bu rehberde DASK'ın neyi karşıladığını, neyi karşılamadığını ve konut sigortasıyla nasıl tamamlanması gerektiğini anlatıyoruz.",
@@ -312,7 +396,7 @@ export const articles: Article[] = [
       "Tamamlayıcı sağlık sigortası SGK anlaşmalı özel hastanelerde fark ücretini karşılar, özel sağlık sigortası SGK'dan bağımsızdır. Hangisi size uygun?",
     category: "saglik",
     service: "tamamlayici-saglik",
-    image: "/images/tamamlayicisaglik.webp",
+    image: "/images/sagliksigortafark.webp",
     published: "2026-12-08",
     updated: "2026-12-08",
     lead: "İki poliçe de özel hastanede tedavi olmanızı sağlar, ancak çalışma şekilleri ve fiyatları farklıdır. Hangisinin size daha uygun olduğunu anlamanız için temel farkları özetledik.",
@@ -371,7 +455,7 @@ export const articles: Article[] = [
       "Trafik kazası sonrası güvenliği sağlamaktan kaza tespit tutanağına ve sigortaya bildirime kadar adım adım yapılması gerekenler.",
     category: "hasar",
     service: "kasko-trafik",
-    image: "/images/kasko.webp",
+    image: "/images/hasarislem.webp",
     published: "2026-12-04",
     updated: "2026-12-04",
     lead: "Kaza anında heyecanla atlanan küçük bir adım, hasar sürecini haftalarca uzatabilir. Bu kontrol listesiyle kaza sonrası neleri, hangi sırayla yapmanız gerektiğini özetledik.",
@@ -429,7 +513,7 @@ export const articles: Article[] = [
       "Schengen vizesi için seyahat sağlık sigortasında aranan şartlar: en az 30.000 € teminat, tüm Schengen ülkeleri ve seyahat süresinin tamamı.",
     category: "seyahat",
     service: "seyahat-saglik",
-    image: "/images/seyahat.webp",
+    image: "/images/seyahatsigorta.webp",
     published: "2026-11-30",
     updated: "2026-11-30",
     lead: "Vize başvurusunda en sık eksik çıkan belgelerden biri seyahat sağlık sigortasıdır. Schengen başvurusu için poliçede aranan şartları ve seyahat sigortasının kapsamını özetledik.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
-import { ChevronRight, ShieldCheck } from "lucide-react"
+import { ShieldCheck } from "lucide-react"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Reveal } from "@/components/motion/reveal"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
@@ -34,21 +34,7 @@ export default function AgenciesPage() {
       >
         <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
         <Container className="pt-10 pb-16 sm:pt-14 lg:pb-20">
-          <nav aria-label="Sayfa konumu">
-            <ol className="flex items-center gap-1.5 text-sm text-muted">
-              <li>
-                <Link href="/" className="hover:text-ink hover:underline">
-                  Ana sayfa
-                </Link>
-              </li>
-              <li aria-hidden>
-                <ChevronRight className="size-3.5" />
-              </li>
-              <li aria-current="page" className="font-medium text-ink">
-                Anlaşmalı şirketler
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs items={[{ label: "Anlaşmalı şirketler", href: "/acentelikler" }]} />
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <div>

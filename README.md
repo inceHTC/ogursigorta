@@ -19,13 +19,14 @@ npm run dev                  # http://localhost:3000
 
 ## Ortam değişkenleri
 
-| Değişken                                                 | Açıklama                                                               |
-| -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                   | Canlı adres (sitemap, Open Graph, canonical)                           |
-| `RESEND_API_KEY`                                         | [Resend](https://resend.com) API anahtarı                              |
-| `QUOTE_TO_EMAIL`                                         | Teklif bildirimlerinin gideceği adres (virgülle birden fazla)          |
-| `QUOTE_FROM_EMAIL`                                       | Gönderici. Resend'de doğrulanmış alan adından olmalı                   |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | İsteğe bağlı Cloudflare Turnstile. İkisi de doluysa form CAPTCHA ister |
+| Değişken                                                 | Açıklama                                                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                   | Canlı adres (sitemap, Open Graph, canonical)                                                                                                |
+| `SITE_NOINDEX`                                           | `1` ise site arama motorlarına kapatılır (robots `disallow`, sayfalarda `noindex`). Netlify önizlemesinde `1`, gerçek domainde boş bırakın. |
+| `RESEND_API_KEY`                                         | [Resend](https://resend.com) API anahtarı                                                                                                   |
+| `QUOTE_TO_EMAIL`                                         | Teklif bildirimlerinin gideceği adres (virgülle birden fazla)                                                                               |
+| `QUOTE_FROM_EMAIL`                                       | Gönderici. Resend'de doğrulanmış alan adından olmalı                                                                                        |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | İsteğe bağlı Cloudflare Turnstile. İkisi de doluysa form CAPTCHA ister                                                                      |
 
 Geliştirmede e-posta anahtarları boşsa form gönderimi sunucu loguna yazılır. **Üretimde boşsa form hata verir** (talepler sessizce kaybolmasın diye).
 

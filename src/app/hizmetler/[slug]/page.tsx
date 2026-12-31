@@ -15,12 +15,14 @@ import {
 } from "lucide-react"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Reveal } from "@/components/motion/reveal"
+import { ArticleCard } from "@/components/guide/article-card"
 import { ProductCard } from "@/components/sections/products"
 import { Quote } from "@/components/sections/quote"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Icon } from "@/components/ui/icon"
 import { JsonLd } from "@/components/ui/json-ld"
+import { sortedArticles } from "@/content/guide"
 import { products, serviceGroups } from "@/content/products"
 import { serviceDetail as d, services } from "@/content/services"
 import { contact, site, whatsappUrl } from "@/content/site"
@@ -66,6 +68,7 @@ export default async function ServicePage({ params }: Props) {
     ...products.filter((p) => p.group !== product.group),
   ].slice(0, 3)
   const url = `${site.url}/hizmetler/${product.slug}`
+  const guides = sortedArticles.filter((a) => a.service === product.slug).slice(0, 3)
 
   const subnav = [
     { label: "Teminatlar", href: "#teminatlar" },
@@ -381,6 +384,36 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <Quote title={d.quoteTitle(product.short)} defaultType={product.short} />
+
+      {/* İlgili rehber yazıları (iç bağlantı) */}
+      {guides.length > 0 && (
+        <section aria-labelledby="rehber-baslik" className="bg-paper py-section">
+          <Container>
+            <Reveal className="flex items-end justify-between gap-6">
+              <h2 id="rehber-baslik" className="text-h2 font-semibold">
+                {product.title} rehberi
+              </h2>
+              <Link
+                href="/rehber"
+                className="group hidden items-center gap-1.5 font-semibold text-brand sm:inline-flex"
+              >
+                Tüm rehber yazıları
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+            </Reveal>
+            <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {guides.map((a) => (
+                <li key={a.slug}>
+                  <ArticleCard article={a} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* Diğer hizmetler */}
       <section aria-labelledby="diger-baslik" className="bg-surface py-section">

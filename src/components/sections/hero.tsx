@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, CircleCheck, Pause, PhoneCall, Play, ShieldCheck } from "lucide-react"
+import { ArrowRight, Check, CircleCheck, Pause, Play, ShieldCheck } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
@@ -11,7 +11,7 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon"
 import { hero } from "@/content/home"
 import { insurers } from "@/content/insurers"
 import { products } from "@/content/products"
-import { contact, whatsappUrl } from "@/content/site"
+import { whatsappUrl } from "@/content/site"
 import { cn } from "@/lib/utils"
 
 const items = hero.words.map((w) => ({
@@ -81,7 +81,6 @@ export function Hero() {
   }, [reduce])
 
   const current = items[index]
-  const second = items[(index + 1) % N]
 
   return (
     <section
@@ -115,7 +114,7 @@ export function Hero() {
 
           <p
             aria-hidden
-            className="mt-6 text-[clamp(3.5rem,1.5rem+6.6vw,7.75rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
+            className="mt-6 text-[clamp(3.25rem,1.4rem+5.4vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink max-sm:text-[clamp(3.5rem,19vw,5.75rem)]"
           >
             <span className="line-mask">
               <span className="block animate-line-up" style={{ animationDelay: "0.12s" }}>
@@ -225,17 +224,16 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Kompozisyon */}
-        <div className="relative mx-auto h-[25rem] w-full max-w-[36rem] sm:h-[32rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:h-[min(40rem,74svh)] lg:max-w-none lg:self-center">
-          {/* Büyük fotoğraf */}
-          <div className="hero-layer-a animate-pop absolute top-0 right-0 h-[88%] w-full overflow-hidden rounded-[2.25rem] bg-stone shadow-[0_50px_100px_-40px_rgb(19_34_61/0.5)] ring-1 ring-white/60 sm:w-[82%]">
+        {/* Kompozisyon: tek fotoğraf ve bir kart */}
+        <div className="relative mx-auto w-full max-w-[36rem] pb-28 sm:pb-32 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-none lg:self-center lg:pr-6">
+          <div className="hero-layer-a animate-pop relative aspect-[4/3.4] overflow-hidden rounded-[2.25rem] bg-stone shadow-[0_50px_100px_-40px_rgb(19_34_61/0.5)] ring-1 ring-white/60 lg:aspect-[4/3.6]">
             {items.map((it, i) => (
               <Image
                 key={it.product.slug}
                 src={it.product.image.src}
                 alt={i === index ? it.product.image.alt : ""}
                 fill
-                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 30rem, 92vw"
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 36rem, 92vw"
                 loading={i === 0 ? "eager" : "lazy"}
                 fetchPriority={i === 0 ? "high" : "low"}
                 className={cn(
@@ -246,38 +244,43 @@ export function Hero() {
             ))}
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"
             />
-          </div>
 
-          {/* Küçük fotoğraf (sıradaki hizmet) */}
-          <div
-            className="hero-layer-b animate-pop absolute bottom-0 left-0 hidden h-[38%] w-[40%] overflow-hidden rounded-[1.5rem] bg-stone shadow-[0_30px_60px_-30px_rgb(19_34_61/0.5)] ring-[6px] ring-white sm:block"
-            style={{ animationDelay: "0.25s" }}
-          >
-            {items.map((it) => (
-              <Image
-                key={it.product.slug}
-                src={it.product.image.src}
-                alt=""
-                fill
-                sizes="16rem"
-                className={cn(
-                  "object-cover transition-opacity duration-[1100ms]",
-                  it.product.slug === second.product.slug ? "opacity-100" : "opacity-0",
+            {/* Durdurma (sağ üst) */}
+            {!reduce && (
+              <button
+                type="button"
+                onClick={() => setPaused((v) => !v)}
+                aria-pressed={paused}
+                aria-label={paused ? "Animasyonları başlat" : "Animasyonları durdur"}
+                className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-white/90 text-ink shadow-lg ring-1 ring-ink/10 backdrop-blur transition-colors hover:bg-white"
+              >
+                {paused ? (
+                  <Play className="size-4" aria-hidden />
+                ) : (
+                  <Pause className="size-4" aria-hidden />
                 )}
-              />
-            ))}
+              </button>
+            )}
+
+            {/* Hizmet adı (alt) */}
+            <p
+              key={current.product.slug}
+              className="absolute bottom-5 left-5 animate-fade-up text-sm font-semibold text-white/90 max-sm:hidden"
+            >
+              {current.product.short}
+            </p>
           </div>
 
-          {/* Kart: teklifiniz hazır (masaüstünde sol üst, mobilde sağ alt) */}
+          {/* Kart: teklifiniz hazır (fotoğrafın sağ altından taşar) */}
           <div
-            className="hero-layer-c animate-pop absolute right-3 bottom-[4%] w-[15.5rem] sm:top-[10%] sm:right-auto sm:bottom-auto sm:-left-2 lg:-left-6"
+            className="hero-layer-c animate-pop absolute right-4 bottom-0 w-[15.5rem] sm:w-[17rem] lg:-right-6"
             style={{ animationDelay: "0.45s" }}
           >
-            <div className="hero-float rounded-2xl bg-white/75 p-4 shadow-[0_24px_48px_-20px_rgb(19_34_61/0.35)] ring-1 ring-white/70 backdrop-blur-xl backdrop-saturate-150">
+            <div className="hero-float rounded-2xl bg-white/90 p-4 shadow-[0_24px_48px_-20px_rgb(19_34_61/0.4)] ring-1 ring-white/70 backdrop-blur-xl backdrop-saturate-150">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white">
                   <Icon name={current.product.icon} className="size-5" />
                 </span>
                 <p
@@ -302,49 +305,6 @@ export function Hero() {
               </ul>
             </div>
           </div>
-
-          {/* Kart: hasar anında (masaüstünde sağ alt, mobilde sol üst) */}
-          <a
-            href={contact.phone.href}
-            className="hero-layer-d animate-pop group absolute top-[8%] left-3 sm:top-auto sm:right-[6%] sm:bottom-[16%] sm:left-auto"
-            style={{ animationDelay: "0.6s" }}
-          >
-            <span className="hero-float hero-float-slow flex items-center gap-3 rounded-2xl bg-ink/85 p-3.5 pr-5 text-white shadow-[0_24px_48px_-20px_rgb(19_34_61/0.6)] ring-1 ring-white/10 backdrop-blur-xl transition-transform duration-300 group-hover:-translate-y-0.5">
-              <span className="relative grid size-10 place-items-center rounded-xl bg-white/10">
-                <span className="absolute inset-0 animate-ping rounded-xl bg-sky/30 [animation-duration:2.4s]" />
-                <PhoneCall className="relative size-5 text-sky-200" aria-hidden />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-sm font-semibold">{hero.claimCard.title}</span>
-                <span className="block text-xs text-white/70">{hero.claimCard.text}</span>
-              </span>
-            </span>
-          </a>
-
-          {/* Rozet */}
-          <p
-            className="hero-layer-e animate-pop absolute top-3 right-3 hidden items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-sm font-semibold text-ink shadow-lg ring-1 ring-ink/5 backdrop-blur sm:top-5 sm:right-5 sm:inline-flex"
-            style={{ animationDelay: "0.75s" }}
-          >
-            <ShieldCheck className="size-4 text-brand" aria-hidden />
-            {hero.badge}
-          </p>
-
-          {!reduce && (
-            <button
-              type="button"
-              onClick={() => setPaused((v) => !v)}
-              aria-pressed={paused}
-              aria-label={paused ? "Animasyonları başlat" : "Animasyonları durdur"}
-              className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-white/90 text-ink shadow-lg ring-1 ring-ink/10 backdrop-blur transition-colors hover:bg-white sm:top-[4.25rem] sm:right-5"
-            >
-              {paused ? (
-                <Play className="size-4" aria-hidden />
-              ) : (
-                <Pause className="size-4" aria-hidden />
-              )}
-            </button>
-          )}
         </div>
       </Container>
     </section>

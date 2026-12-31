@@ -3,6 +3,8 @@ import { Geist } from "next/font/google"
 import { CookieNotice } from "@/components/layout/cookie-notice"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
+import { JsonLd } from "@/components/ui/json-ld"
+import { products } from "@/content/products"
 import { contact, site } from "@/content/site"
 import "./globals.css"
 
@@ -12,7 +14,7 @@ const geist = Geist({
   display: "swap",
 })
 
-const title = "Ogür Sigorta | Kasko, DASK, Sağlık ve İş Yeri Sigortası"
+const title = "Ogür Sigorta | Sigorta Acentesi – Kasko, DASK, Sağlık ve İş Yeri Sigortası"
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,7 +33,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description: site.description },
   formatDetection: { telephone: false },
-  robots: { index: true, follow: true },
+  robots: site.noindex
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+      },
 }
 
 export const viewport: Viewport = {
@@ -64,6 +72,15 @@ const jsonLd = {
     "@type": "OpeningHoursSpecification",
     ...h,
   })),
+  knowsAbout: products.map((p) => p.short),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Sigorta hizmetleri",
+    itemListElement: products.map((p) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: p.short, url: `${site.url}/hizmetler/${p.slug}` },
+    })),
+  },
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -74,14 +91,22 @@ const jsonLd = {
   ],
 }
 
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  inLanguage: "tr-TR",
+  publisher: { "@id": `${site.url}/#agency` },
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${geist.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={jsonLd} />
+        <JsonLd data={websiteLd} />
         <Header />
         <main id="icerik" className="flex-1">
           {children}
