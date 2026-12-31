@@ -23,10 +23,20 @@ export const hero = {
   whatsappCta: "WhatsApp'tan yazın",
   /** Başlık altındaki kısa bilgiler */
   facts: ["SEDDK lisanslı acente", "Ücretsiz, bağlayıcı olmayan teklif", "Hasarda birebir takip"],
+  /** `image` verilirse hero'da ürün görseli yerine o gösterilir */
   words: [
     { word: "Aracınız", product: "kasko-trafik", quote: "Kasko teklifiniz" },
     { word: "Eviniz", product: "dask-konut", quote: "Konut teklifiniz" },
-    { word: "Sağlığınız", product: "tamamlayici-saglik", quote: "Sağlık teklifiniz" },
+    {
+      word: "Sağlığınız",
+      product: "tamamlayici-saglik",
+      quote: "Sağlık teklifiniz",
+      /** Yalnız hero'da: ürünün kendi görseli yerine */
+      image: {
+        src: "/images/saglikteklif.webp",
+        alt: "Hastane kayıt bankosunda görevli, bir hastaya sağlık sigortası teklifini anlatıyor",
+      },
+    },
     { word: "İşiniz", product: "is-yeri", quote: "İş yeri teklifiniz" },
   ],
   card: {
@@ -81,6 +91,10 @@ export const productsSection = {
  */
 export const whyUs = {
   id: "neden-biz",
+  /** Ayrı sayfa (/neden-biz) için başlık ve açıklama */
+  metaTitle: "Neden Ogür Sigorta?",
+  description:
+    "Otuz yılı aşkın tecrübe, anlaşmalı 20 sigorta şirketinin karşılaştırmalı teklifi, size özel danışman ve hasar anında birebir takip.",
   kicker: "Neden Ogür Sigorta?",
   title: "Doğru poliçe, net teminat, şeffaf fiyatlandırma.",
   lead: "Otuz yılı aşkın sektör tecrübemizle yalnızca poliçe düzenlemiyor; risk analizi, yenileme yönetimi ve hasar süreçlerinin tamamında yanınızda yer alıyoruz.",

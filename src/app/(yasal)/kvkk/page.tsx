@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { LegalPage } from "@/components/layout/legal-page"
-import { contact, legal, site } from "@/content/site"
+import { contact, legal } from "@/content/site"
 import { withPlaceholders } from "@/lib/placeholder"
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function KvkkPage() {
 
       <h2>1. Veri sorumlusu</h2>
       <p>
-        {site.legalName} ({withPlaceholders(legal.tradeName)}), {contact.address.full}. MERSİS no:{" "}
+        {legal.tradeName}, {contact.address.full}. MERSİS no:{" "}
         {withPlaceholders(legal.mersis)}.
       </p>
 

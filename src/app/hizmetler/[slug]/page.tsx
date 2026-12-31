@@ -3,7 +3,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import {
-  ArrowRight,
   ArrowUpRight,
   Check,
   CircleCheck,
@@ -135,25 +134,6 @@ export default async function ServicePage({ params }: Props) {
                 {content.title}
               </h1>
               <p className="mt-6 max-w-xl text-lead text-muted">{content.lead}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="#teklif" size="lg">
-                  Ücretsiz teklif al
-                  <ArrowRight
-                    className="size-5 transition-transform group-hover/btn:translate-x-0.5"
-                    aria-hidden
-                  />
-                </Button>
-                <Button
-                  href={whatsappUrl(
-                    `Merhaba, ${product.short.toLocaleLowerCase("tr")} için teklif almak istiyorum.`,
-                  )}
-                  variant="secondary"
-                  size="lg"
-                >
-                  <WhatsAppIcon className="size-5 text-whatsapp" />
-                  WhatsApp&apos;tan yazın
-                </Button>
-              </div>
               <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem] text-muted">
                 {["Ücretsiz danışmanlık", "20 şirketten teklif", "Hasar desteği"].map((f) => (
                   <li key={f} className="inline-flex items-center gap-2">

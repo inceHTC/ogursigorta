@@ -143,7 +143,7 @@ export function Header() {
             : "bg-white",
         )}
       >
-        <Container className={cn("flex h-[4.5rem] items-center gap-6")}>
+        <Container className={cn("flex h-[4.5rem] items-center gap-3 sm:gap-6")}>
           <Logo eager />
 
           <nav aria-label="Ana menü" className="ml-auto hidden xl:block">
@@ -200,7 +200,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 xl:ml-0">
+          <div className="ml-auto flex items-center gap-0.5 sm:gap-2 xl:ml-0">
             <a
               href={whatsappUrl()}
               target="_blank"

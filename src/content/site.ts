@@ -8,7 +8,7 @@
 
 export const site = {
   name: "Ogür Sigorta",
-  legalName: "Ogür Sigorta Aracılık Hizmetleri",
+  legalName: "Ogür Sigorta Aracılık Hizmetleri Ltd. Şti.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ogursigorta.com.tr",
   description:
     "Otuz yılı aşkın deneyimle sigorta danışmanlığı. Kasko, trafik, DASK, konut, tamamlayıcı sağlık ve iş yeri sigortası için anlaşmalı 20 sigorta şirketinin teklifini karşılaştırıp size uygun olanı birlikte seçiyoruz.",
@@ -73,13 +73,13 @@ export const legal = {
   taxOffice: "[VERGİ DAİRESİ - müşteriden bekleniyor]",
   taxNumber: "[VERGİ NO - müşteriden bekleniyor]",
   /** Ünvanın tam ticari sicil hâli (örn. "... Ltd. Şti."). */
-  tradeName: "[TAM TİCARİ ÜNVAN - müşteriden bekleniyor]",
+  tradeName: "OGÜR SİGORTA ARACILIK HİZMETLERİ LTD. ŞTİ.",
   kvkkContactEmail: "[KVKK BAŞVURU E-POSTASI - müşteriden bekleniyor]",
 } as const
 
 export const nav = [
   { label: "Hizmetlerimiz", href: "/hizmetler" },
-  { label: "Neden Biz?", href: "/#neden-biz" },
+  { label: "Neden Biz?", href: "/neden-biz" },
   { label: "Anlaşmalı Şirketler", href: "/acentelikler" },
   { label: "Sigorta Rehberi", href: "/rehber" },
   { label: "İletişim", href: "/iletisim" },

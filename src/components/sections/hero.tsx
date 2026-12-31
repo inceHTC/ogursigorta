@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, CircleCheck, Pause, Play, ShieldCheck } from "lucide-react"
+import { ArrowRight, Check, CircleCheck, ShieldCheck } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
@@ -14,20 +14,20 @@ import { products } from "@/content/products"
 import { whatsappUrl } from "@/content/site"
 import { cn } from "@/lib/utils"
 
-const items = hero.words.map((w) => ({
-  ...w,
-  product: products.find((p) => p.slug === w.product)!,
-}))
+const items = hero.words.map((w) => {
+  const product = products.find((p) => p.slug === w.product)!
+  return { ...w, product, image: "image" in w ? w.image : product.image }
+})
 const N = items.length
 /** Güven satırındaki logo yuvarlakları */
 const stack = insurers.filter((i) => i.logo).slice(0, 4)
-const INTERVAL = 3200
+const INTERVAL = 2200
 
 /**
  * Hero: solda başlık, sağda katmanlı kompozisyon.
  *
  * - Başlıktaki kelime, büyük fotoğraf ve "teklifiniz hazır" kartı birkaç
- *   saniyede bir birlikte değişir (durdurma düğmesi var, WCAG 2.2.2).
+ *   saniyede bir birlikte değişir.
  * - Kartlar hafifçe süzülür; sayfa kaydırıldıkça her katman farklı hızda
  *   kayar (--s: 0→1, JS yazar, dönüşümleri CSS hesaplar).
  * - Sunucu HTML'i ilk hâli gösterir; hareket azaltma tercihinde döngü ve
@@ -36,7 +36,6 @@ const INTERVAL = 3200
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [reduce, setReduce] = useState(false)
 
   useEffect(() => {
@@ -51,14 +50,13 @@ export function Hero() {
   // kelime değişir (içerik değişimi); yalnız geçiş animasyonları anlık olur.
   // Birçok telefonda pil tasarrufu bu tercihi otomatik açtığı için şart.
   useEffect(() => {
-    if (paused) return
     const id = window.setInterval(() => {
       const el = ref.current
       const visible = el ? el.getBoundingClientRect().bottom > 0 : true
       if (document.visibilityState === "visible" && visible) setIndex((i) => (i + 1) % N)
     }, INTERVAL)
     return () => window.clearInterval(id)
-  }, [paused])
+  }, [])
 
   // Kaydırma → --s (yalnız hero görünürken)
   useEffect(() => {
@@ -88,7 +86,7 @@ export function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-baslik"
-      data-paused={paused || reduce ? "true" : undefined}
+      data-paused={reduce ? "true" : undefined}
       className="hero relative isolate overflow-hidden bg-surface"
     >
       {/* Zemin: yavaş hareket eden renk lekeleri + noktalı doku */}
@@ -98,7 +96,7 @@ export function Hero() {
         <div className="hero-dots absolute inset-0" />
       </div>
 
-      <Container className="grid gap-8 pt-10 pb-16 sm:pt-14 lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-[1fr_1.05fr] lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-10 lg:gap-y-8 lg:py-12">
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 pb-16 sm:pt-14 lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-[1fr_1.05fr] lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-10 lg:gap-y-8 lg:py-12">
         {/* Metin (mobilde: başlık → görsel → butonlar sırası) */}
         <div className="relative z-10 max-w-[38rem] lg:col-start-1 lg:row-start-1 lg:self-end">
           <h1 id="hero-baslik" className="sr-only">
@@ -116,7 +114,7 @@ export function Hero() {
 
           <p
             aria-hidden
-            className="mt-6 text-[clamp(3.25rem,1.4rem+5.4vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink max-sm:text-[clamp(3.5rem,19vw,5.75rem)]"
+            className="mt-6 font-display text-[clamp(3.25rem,1.4rem+5.4vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.045em] text-ink max-sm:text-[clamp(3rem,16.5vw,5.75rem)]"
           >
             <span className="line-mask">
               <span className="block animate-line-up" style={{ animationDelay: "0.12s" }}>
@@ -131,19 +129,16 @@ export function Hero() {
                 style={{ animationDelay: "0.22s" }}
               >
                 {hero.titleAfter}
-                {/* El çizimi vurgu çizgisi */}
+                {/* El çizimi vurgu çizgisi (soldan sağa çizilir) */}
                 <svg
                   className="hero-underline absolute -bottom-[0.12em] left-0 h-[0.22em] w-[92%] text-sky"
                   viewBox="0 0 300 20"
                   preserveAspectRatio="none"
-                  fill="none"
                 >
+                  {/* Fırça darbesi: solda dolgun, sağa doğru incelip sivri biter */}
                   <path
-                    d="M3 14 C 70 4, 150 4, 297 10"
-                    stroke="currentColor"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    pathLength="1"
+                    d="M4 12.5 C 70 1.5, 150 2, 299 9.5 C 150 6.5, 72 9.5, 6 18 C 2.5 18.5, 1 14, 4 12.5 Z"
+                    fill="currentColor"
                   />
                 </svg>
               </span>
@@ -232,8 +227,8 @@ export function Hero() {
             {items.map((it, i) => (
               <Image
                 key={it.product.slug}
-                src={it.product.image.src}
-                alt={i === index ? it.product.image.alt : ""}
+                src={it.image.src}
+                alt={i === index ? it.image.alt : ""}
                 fill
                 sizes="(min-width: 1024px) 40vw, (min-width: 640px) 36rem, 92vw"
                 loading={i === 0 ? "eager" : "lazy"}
@@ -249,20 +244,6 @@ export function Hero() {
               className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"
             />
 
-            {/* Durdurma (sağ üst) */}
-            <button
-                type="button"
-                onClick={() => setPaused((v) => !v)}
-                aria-pressed={paused}
-                aria-label={paused ? "Animasyonları başlat" : "Animasyonları durdur"}
-                className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-white/90 text-ink shadow-lg ring-1 ring-ink/10 backdrop-blur transition-colors hover:bg-white"
-              >
-                {paused ? (
-                  <Play className="size-4" aria-hidden />
-                ) : (
-                  <Pause className="size-4" aria-hidden />
-                )}
-              </button>
 
             {/* Hizmet adı (alt) */}
             <p

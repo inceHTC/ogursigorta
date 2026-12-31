@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist } from "next/font/google"
+import { Geist, Plus_Jakarta_Sans } from "next/font/google"
 import { CookieNotice } from "@/components/layout/cookie-notice"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
@@ -10,6 +10,13 @@ import "./globals.css"
 
 const geist = Geist({
   variable: "--font-geist",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+})
+
+/** Başlıklar: geometrik, sıcak bir sans (gövde metni Geist) */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 })
@@ -103,7 +110,7 @@ const websiteLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${geist.variable} antialiased`}>
+    <html lang="tr" className={`${geist.variable} ${jakarta.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <JsonLd data={jsonLd} />
         <JsonLd data={websiteLd} />

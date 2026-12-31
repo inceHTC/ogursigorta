@@ -28,14 +28,15 @@ const glass =
  *  │ danış.│ yenil│ lisans│
  *  └───────┴──────┴───────┘
  */
-export function WhyUs() {
+export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
   const logos = insurers.filter((i) => i.logo).slice(0, 6)
   const rest = insurers.length - logos.length
 
   return (
     <section
-      id={whyUs.id}
-      aria-labelledby="neden-biz-baslik"
+      id={intro ? whyUs.id : undefined}
+      aria-labelledby={intro ? "neden-biz-baslik" : undefined}
+      aria-label={intro ? undefined : whyUs.kicker}
       className="relative isolate overflow-hidden bg-ink py-section text-white"
     >
       <div aria-hidden className="why-grid absolute inset-0 -z-10" />
@@ -48,25 +49,30 @@ export function WhyUs() {
         className="absolute right-0 bottom-0 -z-10 h-80 w-[30rem] rounded-full bg-sky/15 blur-[120px]"
       />
       <Container>
-        <Reveal className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/85 ring-1 ring-white/15 ring-inset">
-              <Sparkles className="size-4 text-sky-200" aria-hidden />
-              {whyUs.kicker}
-            </p>
-            <h2 id="neden-biz-baslik" className="mt-6 text-h2 font-semibold text-white">
-              {whyUs.title}
-            </h2>
-          </div>
-          <div className="lg:pb-2">
-            <p className="text-lead text-white/70">{whyUs.lead}</p>
-            <Button href="/iletisim#teklif" variant="secondary" size="lg" className="mt-7">
-              {whyUs.cta}
-            </Button>
-          </div>
-        </Reveal>
+        {/* Giriş: ayrı sayfada (/neden-biz) sayfa başı zaten gösterdiği için gizlenir */}
+        {intro && (
+          <Reveal className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/85 ring-1 ring-white/15 ring-inset">
+                <Sparkles className="size-4 text-sky-200" aria-hidden />
+                {whyUs.kicker}
+              </p>
+              <h2 id="neden-biz-baslik" className="mt-6 text-h2 font-semibold text-white">
+                {whyUs.title}
+              </h2>
+            </div>
+            <div className="lg:pb-2">
+              <p className="text-lead text-white/70">{whyUs.lead}</p>
+              <Button href="/iletisim#teklif" variant="secondary" size="lg" className="mt-7">
+                {whyUs.cta}
+              </Button>
+            </div>
+          </Reveal>
+        )}
 
-        <InView className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <InView
+          className={cn(intro && "mt-14", "grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5")}
+        >
           {/* Karşılaştırma */}
           <div className={cn(tile, glass, "p-7 sm:p-9 md:col-span-2")}>
             <div className="grid gap-8 sm:grid-cols-[1fr_1.05fr] sm:items-center">

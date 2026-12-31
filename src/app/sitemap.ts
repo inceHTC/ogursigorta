@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${site.url}/neden-biz`,
+      lastModified: site.updated,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     { url: `${site.url}/iletisim`, changeFrequency: "yearly", priority: 0.8 },
     {
       url: `${site.url}/rehber`,

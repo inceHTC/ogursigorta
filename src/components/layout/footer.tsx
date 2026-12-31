@@ -15,7 +15,7 @@ async function copyrightYear() {
 }
 
 const corporate = [
-  { label: "Neden Ogür Sigorta?", href: "/#neden-biz" },
+  { label: "Neden Ogür Sigorta?", href: "/neden-biz" },
   { label: "Nasıl çalışıyoruz", href: "/#nasil-calisiyoruz" },
   { label: "Anlaşmalı şirketler", href: "/acentelikler" },
   { label: "Sigorta rehberi", href: "/rehber" },
