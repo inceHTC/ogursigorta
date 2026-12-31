@@ -1,7 +1,6 @@
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/motion/reveal"
-import { Icon } from "@/components/ui/icon"
 import { Section } from "@/components/ui/section"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { productsSection } from "@/content/home"
@@ -60,9 +59,6 @@ export function ProductCard({ product }: { product: Product }) {
           aria-hidden
           className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent"
         />
-        <span className="absolute top-3 left-3 grid size-11 place-items-center rounded-2xl bg-white/85 text-brand shadow-sm ring-1 ring-white/60 backdrop-blur-md transition-[background-color,color,transform] duration-300 ring-inset group-hover:-rotate-6 group-hover:bg-brand group-hover:text-white">
-          <Icon name={product.icon} className="size-5" />
-        </span>
         <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur-md">
           {product.tagline}
         </span>
