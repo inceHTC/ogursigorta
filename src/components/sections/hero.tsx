@@ -104,18 +104,18 @@ export function Hero() {
             {hero.srTitle}
           </h1>
           <p
-            className="inline-flex animate-fade-up items-center gap-2.5 rounded-full bg-white/80 py-1.5 pr-4 pl-1.5 text-sm font-medium text-ink-soft shadow-sm ring-1 ring-line backdrop-blur"
+            className="inline-flex animate-fade-up items-center gap-2 rounded-full bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-muted ring-1 ring-line backdrop-blur"
             style={{ animationDelay: "0.05s" }}
           >
-            <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-brand to-sky text-white">
-              <ShieldCheck className="size-3.5" aria-hidden />
+            <span className="grid size-5 place-items-center rounded-full bg-gradient-to-br from-brand to-sky text-white">
+              <ShieldCheck className="size-3" aria-hidden />
             </span>
             {hero.kicker}
           </p>
 
           <p
             aria-hidden
-            className="mt-6 text-[clamp(3.25rem,1.4rem+6vw,7rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
+            className="mt-6 text-[clamp(3.5rem,1.5rem+6.6vw,7.75rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
           >
             <span className="line-mask">
               <span className="block animate-line-up" style={{ animationDelay: "0.12s" }}>
