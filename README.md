@@ -125,6 +125,17 @@ Tümü `prefers-reduced-motion` tercihine uyar. Hero bu tercihte döngüyü ve s
 
 Sitede analitik veya reklam çerezi yoktur. Bildirim yalnızca bilgilendirir. Google Haritalar, ziyaretçi "Haritayı göster" dediğinde yüklenir. Analitik eklenirse `components/layout/cookie-notice.tsx` "Kabul et / Reddet"e çevrilmeli ve analitik yalnız onaydan sonra yüklenmelidir.
 
+## Deploy (Netlify)
+
+1. Netlify'da **Add new site → Import an existing project** ile GitHub'daki `inceHTC/ogur` deposunu seçin.
+2. Build ayarları `netlify.toml` dosyasından okunur (komut `npm run build`, Node 22). Ekranda değiştirmeyin.
+3. **Site configuration → Environment variables** altına `.env.example`'daki değişkenleri girin. En az `NEXT_PUBLIC_SITE_URL` gerekir. Formun e-posta göndermesi için `RESEND_API_KEY`, `QUOTE_TO_EMAIL` ve `QUOTE_FROM_EMAIL` de gerekir; bunlar yoksa canlıda form hata verir.
+4. Deploy sonrası önizleme adresinde (`*.netlify.app`) özellikle şunları kontrol edin: hizmet ve rehber sayfaları, bilinmeyen adreslerin 404 dönmesi (`src/proxy.ts`), teklif formunun gönderimi.
+
+### Domain bağlama (Netlify + Cloudflare)
+
+Netlify → **Domain management → Add a domain** ile `ogursigorta.com.tr` ekleyin. Cloudflare DNS'te Netlify'ın gösterdiği kayıtları girin (genelde `www` için `CNAME` → `<site-adı>.netlify.app`, kök alan adı için Netlify'ın verdiği `A` kaydı). Cloudflare proxy'si açık kalacaksa SSL/TLS modunu **Full (strict)** yapın.
+
 ## Deploy (Vercel)
 
 1. Depoyu GitHub'a gönderin ve Vercel'de "Import Project" ile ekleyin (Framework: Next.js, ayar gerekmez).
