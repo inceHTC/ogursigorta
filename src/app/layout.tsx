@@ -110,7 +110,11 @@ const websiteLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${geist.variable} ${jakarta.variable} antialiased`}>
+    <html
+      lang="tr"
+      data-scroll-behavior="smooth"
+      className={`${geist.variable} ${jakarta.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col font-sans">
         <JsonLd data={jsonLd} />
         <JsonLd data={websiteLd} />
