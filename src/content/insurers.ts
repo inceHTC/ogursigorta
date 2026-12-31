@@ -1,8 +1,10 @@
 /**
  * Anlaşmalı (acentesi olunan) sigorta şirketleri — /acentelikler sayfası.
  *
- * Liste müşteriden geldi (yetkili acentelikler). Logolar şirketlerin kendi
- * resmi web sitelerinden alındı, PNG'ye çevrildi (public/logos).
+ * DİKKAT: Şimdilik örnek liste (gerçek şirketler). Eski sitede hangi
+ * şirketlerle çalışıldığı yazmıyordu; müşteriden gelecek listeyle
+ * değiştirilecek. Logolar şirketlerin kendi resmi web sitelerinden alındı,
+ * PNG'ye çevrildi (public/logos).
  *
  * Her kayıt:
  *  - name: şirketin resmi adı (örn. "Örnek Sigorta")

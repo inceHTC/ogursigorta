@@ -124,10 +124,9 @@
     scroll-padding-top: 5.5rem;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+  /* Hareket azaltma tercihine bakılmaz: animasyonlar herkese gösterilir (müşteri isteği) */
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -197,17 +196,6 @@
     margin-top: -0.16em;
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
@@ -312,10 +300,6 @@
 .hero-float-slow {
   animation-duration: 7.5s;
   animation-delay: 2s;
-}
-.hero[data-paused] .hero-float,
-.hero[data-paused] .animate-ping {
-  animation-play-state: paused;
 }
 
 @keyframes step-in {
@@ -467,12 +451,6 @@
 .process[data-inview] .process-node {
   animation: node-on 0.5s var(--ease-out-soft) var(--d, 0s) both;
 }
-@media (prefers-reduced-motion: reduce) {
-  .process .process-node {
-    background: var(--color-brand);
-    color: #fff;
-  }
-}
 
 /* Hero: hareketli renk lekeleri, noktalı doku, el çizimi vurgu çizgisi */
 @keyframes blob {
@@ -490,9 +468,6 @@
 .hero-blob-2 {
   animation-duration: 22s;
   animation-direction: reverse;
-}
-.hero[data-paused] .hero-blob {
-  animation-play-state: paused;
 }
 .hero-dots {
   background-image: radial-gradient(rgb(19 34 61 / 0.12) 1px, transparent 1px);
@@ -651,9 +626,4 @@
 }
 .offers[data-inview] .offer-badge {
   animation: offer-badge 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) 1.55s both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .chat-typing {
-    display: none;
-  }
 }

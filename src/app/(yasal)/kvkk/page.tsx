@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function KvkkPage() {
   return (
-    <LegalPage title="KVKK Aydınlatma Metni" updated="[TARİH - müşteriden bekleniyor]">
+    <LegalPage title="KVKK Aydınlatma Metni">
       <p>
         Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) madde 10
         uyarınca, ogursigorta.com.tr üzerinden bizimle paylaştığınız kişisel verilerin nasıl
@@ -20,8 +20,7 @@ export default function KvkkPage() {
 
       <h2>1. Veri sorumlusu</h2>
       <p>
-        {legal.tradeName}, {contact.address.full}. MERSİS no:{" "}
-        {withPlaceholders(legal.mersis)}.
+        {legal.tradeName}, {contact.address.full}.
       </p>
 
       <h2>2. İşlenen kişisel veriler</h2>
@@ -63,15 +62,14 @@ export default function KvkkPage() {
       <p>
         Form bildirimleri e-posta hizmet sağlayıcısı aracılığıyla iletilmekte ve web sitesi bulut
         altyapısında barındırılmaktadır. Bu hizmet sağlayıcıların sunucuları yurt dışında
-        bulunabilir. Yurt dışına aktarım KVKK madde 9 kapsamındaki şartlara uygun şekilde yapılır.{" "}
-        {withPlaceholders("[YURT DIŞI AKTARIM DAYANAĞI - müşteriden bekleniyor]")}
+        bulunabilir. Yurt dışına aktarım KVKK madde 9 kapsamındaki şartlara uygun şekilde yapılır.
       </p>
 
       <h2>6. Saklama süresi</h2>
       <p>
-        Teklif talebiniz poliçeye dönüşmezse verileriniz{" "}
-        {withPlaceholders("[SÜRE - müşteriden bekleniyor]")} sonra silinir veya anonim hâle
-        getirilir. Poliçe düzenlenirse sigortacılık mevzuatında öngörülen süreler boyunca saklanır.
+        Teklif talebiniz poliçeye dönüşmezse verileriniz, işlenme amacı ortadan kalktığında silinir
+        veya anonim hâle getirilir. Poliçe düzenlenirse sigortacılık mevzuatında öngörülen süreler
+        boyunca saklanır.
       </p>
 
       <h2>7. Haklarınız</h2>

@@ -10,7 +10,7 @@ import logo from "../../../public/logo.png"
  * Şeffaf arka planlı logo (brand/ klasöründe orijinali duruyor).
  * `onDark`: koyu zeminde beyaz tek renk gösterim.
  * Ana sayfadayken tıklanınca en üste kayar (Next aynı adrese giderken kaydırmaz);
- * yumuşak kaydırma ve hareket azaltma davranışı html'deki CSS'ten gelir.
+ * yumuşak kaydırma html'deki CSS'ten gelir.
  */
 export function Logo({
   className,

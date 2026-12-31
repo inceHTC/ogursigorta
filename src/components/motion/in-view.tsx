@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react"
 
 /**
  * Görünür olunca kapsayıcıya `data-inview` ekler. CSS animasyonları bu
- * özniteliğe bağlanır; JS yoksa ya da hareket azaltma açıksa öğeler son
+ * özniteliğe bağlanır; JS yoksa öğeler son
  * hâlinde (statik) görünür.
  */
 export function InView({
@@ -20,7 +20,7 @@ export function InView({
 
   useEffect(() => {
     const el = ref.current
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!el) return
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

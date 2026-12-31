@@ -119,12 +119,32 @@ export async function Footer() {
       </Container>
 
       <Container className="flex flex-col gap-4 border-t border-white/10 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {year} {site.legalName}. Tüm hakları saklıdır.
-        </p>
+        <div className="flex flex-col gap-2">
+          <p>
+            © {year} {site.legalName} Tüm hakları saklıdır.
+          </p>
+          {/* Geliştirici imzası (koyu zemin için beyaz) */}
+          <div
+            className="flex items-baseline gap-1.5 text-[15px] leading-none text-white/45"
+            style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+          >
+            <span>Tasarım ve geliştirme:</span>
+            <a
+              href="https://butiqyazilim.com.tr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Butiq Yazılım"
+              className="inline-flex items-baseline text-base leading-none tracking-[-0.3px] no-underline"
+            >
+              <span className="font-bold text-white">butiq</span>
+              <span className="mx-[2px] font-bold text-[#f5a300]">.</span>
+              <span className="font-normal text-white/80">yazılım</span>
+            </a>
+          </div>
+        </div>
         <a
           href="#icerik"
-          className="group inline-flex min-h-11 items-center gap-2 font-semibold text-white/80 hover:text-white"
+          className="group inline-flex min-h-11 items-center gap-2 self-end font-semibold text-white/80 hover:text-white sm:self-auto"
         >
           Yukarı çık
           <span className="grid size-8 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">

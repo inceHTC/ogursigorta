@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage title="Çerez Politikası" updated="[TARİH - müşteriden bekleniyor]">
+    <LegalPage title="Çerez Politikası">
       <p>
         Çerezler, ziyaret ettiğiniz siteler tarafından tarayıcınıza kaydedilen küçük metin
         dosyalarıdır. Bu sayfa ogursigorta.com.tr&apos;de hangi çerezlerin ve benzeri teknolojilerin

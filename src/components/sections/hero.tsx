@@ -30,25 +30,12 @@ const INTERVAL = 2200
  *   saniyede bir birlikte değişir.
  * - Kartlar hafifçe süzülür; sayfa kaydırıldıkça her katman farklı hızda
  *   kayar (--s: 0→1, JS yazar, dönüşümleri CSS hesaplar).
- * - Sunucu HTML'i ilk hâli gösterir; hareket azaltma tercihinde döngü ve
- *   hareketler kapanır.
+ * - Sunucu HTML'i ilk hâli gösterir.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
   const [index, setIndex] = useState(0)
-  const [reduce, setReduce] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const update = () => setReduce(mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [])
-
-  // Döngü: sekme görünürken ve hero ekrandayken. Hareket azaltma açıkken de
-  // kelime değişir (içerik değişimi); yalnız geçiş animasyonları anlık olur.
-  // Birçok telefonda pil tasarrufu bu tercihi otomatik açtığı için şart.
+  // Döngü: sekme görünürken ve hero ekrandayken
   useEffect(() => {
     const id = window.setInterval(() => {
       const el = ref.current
@@ -60,7 +47,6 @@ export function Hero() {
 
   // Kaydırma → --s (yalnız hero görünürken)
   useEffect(() => {
-    if (reduce) return
     const el = ref.current
     if (!el) return
     let frame = 0
@@ -78,7 +64,7 @@ export function Hero() {
       cancelAnimationFrame(frame)
       window.removeEventListener("scroll", onScroll)
     }
-  }, [reduce])
+  }, [])
 
   const current = items[index]
 
@@ -86,7 +72,6 @@ export function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-baslik"
-      data-paused={reduce ? "true" : undefined}
       className="hero relative isolate overflow-hidden bg-surface"
     >
       {/* Zemin: yavaş hareket eden renk lekeleri + noktalı doku */}

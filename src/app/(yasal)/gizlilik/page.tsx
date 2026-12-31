@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Gizlilik Politikası" updated="[TARİH - müşteriden bekleniyor]">
+    <LegalPage title="Gizlilik Politikası">
       <p>
         {site.legalName} olarak ogursigorta.com.tr web sitesini ziyaret edenlerin gizliliğine önem
         veriyoruz. Bu sayfa, sitede hangi bilgilerin toplandığını ve nasıl kullanıldığını özetler.

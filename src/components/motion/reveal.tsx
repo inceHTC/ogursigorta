@@ -16,7 +16,7 @@ type Props = {
  *
  * İçerik sunucuda tamamen görünür render edilir. Gizleme yalnızca JS
  * yüklendikten sonra ve öğe henüz ekranda değilse yapılır; böylece JS
- * olmadan da metin ve butonlar okunur/tıklanır. Hareket azaltma tercihine uyar.
+ * olmadan da metin ve butonlar okunur/tıklanır.
  *
  * Performans: konum IntersectionObserver'ın ilk bildirimiyle okunur (zorunlu
  * layout yok), animasyon tarayıcının Web Animations API'siyle yapılır.
@@ -26,7 +26,7 @@ export function Reveal({ children, className, delay = 0, y = 24 }: Props) {
 
   useEffect(() => {
     const el = ref.current
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!el) return
 
     let first = true
     let hidden = false

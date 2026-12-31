@@ -14,7 +14,8 @@ export function LegalPage({
   draft = true,
 }: {
   title: string
-  updated: string
+  /** Verilmezse "Son güncelleme" satırı gösterilmez */
+  updated?: string
   children: ReactNode
   draft?: boolean
 }) {
@@ -22,9 +23,11 @@ export function LegalPage({
     <Container className="py-16 lg:py-24">
       <article className="mx-auto max-w-prose">
         <h1 className="text-h2 font-semibold">{title}</h1>
-        <p className="mt-4 text-[0.9375rem] text-muted">
-          Son güncelleme: {withPlaceholders(updated)}
-        </p>
+        {updated && (
+          <p className="mt-4 text-[0.9375rem] text-muted">
+            Son güncelleme: {withPlaceholders(updated)}
+          </p>
+        )}
         <div className="legal mt-10">{children}</div>
         {draft && (
           <p className="placeholder mt-12 flex items-start gap-2 p-4 text-[0.9375rem]">

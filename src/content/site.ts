@@ -66,12 +66,11 @@ export const contact = {
   mapsQuery: "Nakkaşoğlu Han, Sarıdemir Mah., Eminönü, İstanbul",
 } as const
 
-/** Yasal ve kayıt bilgileri. Footer'da ve yasal sayfalarda gösterilir. */
+/**
+ * Yasal bilgiler (yasal sayfalarda gösterilir). Lisans, MERSİS ve vergi
+ * numaraları müşteri isteğiyle sitede yer almıyor.
+ */
 export const legal = {
-  seddkLicense: "[LİSANS NO - müşteriden bekleniyor]",
-  mersis: "[MERSİS NO - müşteriden bekleniyor]",
-  taxOffice: "[VERGİ DAİRESİ - müşteriden bekleniyor]",
-  taxNumber: "[VERGİ NO - müşteriden bekleniyor]",
   /** Ünvanın tam ticari sicil hâli (örn. "... Ltd. Şti."). */
   tradeName: "OGÜR SİGORTA ARACILIK HİZMETLERİ LTD. ŞTİ.",
   kvkkContactEmail: "[KVKK BAŞVURU E-POSTASI - müşteriden bekleniyor]",
