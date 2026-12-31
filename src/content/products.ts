@@ -122,7 +122,10 @@ export const products: Product[] = [
     description:
       "Standart ürünlerin karşılamadığı ihtiyaçlar için riskinizi dinler, size özel teminat yapısını birlikte kurarız.",
     icon: "gem",
-    image: { src: "/images/ozelriskler.webp", alt: "Makinelerle dolu geniş bir üretim tesisi" },
+    image: {
+      src: "/images/ozelriskler.webp",
+      alt: "Ofiste bir çifte poliçe seçeneklerini anlatan sigorta danışmanı",
+    },
   },
 ]
 
