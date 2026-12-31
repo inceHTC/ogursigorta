@@ -47,16 +47,18 @@ export function Hero() {
     return () => mq.removeEventListener("change", update)
   }, [])
 
-  // Döngü: sekme görünürken ve hero ekrandayken
+  // Döngü: sekme görünürken ve hero ekrandayken. Hareket azaltma açıkken de
+  // kelime değişir (içerik değişimi); yalnız geçiş animasyonları anlık olur.
+  // Birçok telefonda pil tasarrufu bu tercihi otomatik açtığı için şart.
   useEffect(() => {
-    if (reduce || paused) return
+    if (paused) return
     const id = window.setInterval(() => {
       const el = ref.current
       const visible = el ? el.getBoundingClientRect().bottom > 0 : true
       if (document.visibilityState === "visible" && visible) setIndex((i) => (i + 1) % N)
     }, INTERVAL)
     return () => window.clearInterval(id)
-  }, [reduce, paused])
+  }, [paused])
 
   // Kaydırma → --s (yalnız hero görünürken)
   useEffect(() => {
@@ -248,8 +250,7 @@ export function Hero() {
             />
 
             {/* Durdurma (sağ üst) */}
-            {!reduce && (
-              <button
+            <button
                 type="button"
                 onClick={() => setPaused((v) => !v)}
                 aria-pressed={paused}
@@ -262,7 +263,6 @@ export function Hero() {
                   <Pause className="size-4" aria-hidden />
                 )}
               </button>
-            )}
 
             {/* Hizmet adı (alt) */}
             <p
