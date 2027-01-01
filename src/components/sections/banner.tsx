@@ -14,12 +14,8 @@ export function Banner() {
     <section aria-labelledby="bant-baslik" className="bg-surface py-section">
       <Container>
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-brand-strong to-ink p-8 text-white sm:p-12 lg:p-14">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:p-14">
             {/* Dekor */}
-            <div
-              aria-hidden
-              className="absolute -top-32 -right-24 -z-10 size-[28rem] rounded-full bg-sky/30 blur-[100px]"
-            />
             <svg
               aria-hidden
               className="absolute -bottom-40 -left-40 -z-10 size-[34rem] text-white/[0.07]"
@@ -34,7 +30,7 @@ export function Banner() {
             <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
               <div>
                 <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-semibold ring-1 ring-white/20 ring-inset">
-                  <Siren className="size-4 text-sky-200" aria-hidden />
+                  <Siren className="size-4 text-sky-soft" aria-hidden />
                   {banner.kicker}
                 </p>
                 <h2

@@ -35,7 +35,7 @@ export function MapEmbed() {
         preserveAspectRatio="xMidYMid slice"
         viewBox="0 0 400 300"
       >
-        <rect width="400" height="300" fill="#e9eef5" />
+        <rect width="400" height="300" fill="#ebe9e2" />
         <g fill="none" stroke="#ffffff" strokeLinecap="round">
           <path d="M-20 210 C 80 190, 150 240, 260 200 S 380 150, 430 170" strokeWidth="14" />
           <path d="M120 -20 L 160 320" strokeWidth="10" />
@@ -46,7 +46,7 @@ export function MapEmbed() {
         </g>
         <path
           d="M0 260 C 90 240, 170 300, 260 270 S 360 230, 400 250 L 400 300 L 0 300 Z"
-          fill="#d6e6f7"
+          fill="#f1ddd3"
         />
       </svg>
       {/* İğne */}
@@ -55,7 +55,7 @@ export function MapEmbed() {
         className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 sm:top-[38%]"
       >
         <span className="absolute inset-0 -m-3 animate-ping rounded-full bg-brand/20 [animation-duration:2.4s] [animation-iteration-count:3]" />
-        <span className="relative grid size-14 place-items-center rounded-full bg-brand text-white shadow-[0_12px_28px_-8px_rgb(20_102_214/0.7)] ring-4 ring-white">
+        <span className="relative grid size-14 place-items-center rounded-full bg-brand text-white shadow-[0_12px_28px_-8px_rgb(194_55_13/0.7)] ring-4 ring-white">
           <span className="size-3 rounded-full bg-white" />
         </span>
       </span>

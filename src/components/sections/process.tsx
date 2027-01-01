@@ -39,7 +39,7 @@ export function Process() {
           {/* Zaman çizgisi (masaüstü) */}
           <div aria-hidden className="relative mb-8 hidden md:block">
             <div className="absolute top-1/2 right-[16.66%] left-[16.66%] h-0.5 -translate-y-1/2 rounded-full bg-line" />
-            <div className="process-line absolute top-1/2 right-[16.66%] left-[16.66%] h-0.5 origin-left -translate-y-1/2 rounded-full bg-gradient-to-r from-brand to-sky" />
+            <div className="process-line absolute top-1/2 right-[16.66%] left-[16.66%] h-0.5 origin-left -translate-y-1/2 rounded-full bg-accent" />
             <div className="relative grid grid-cols-3">
               {p.steps.map((s, i) => (
                 <div key={s.title} className="flex justify-center">
@@ -71,13 +71,12 @@ export function Process() {
                     </span>
                   )}
                   <Reveal delay={i * 0.12} className="h-full">
-                    <div className="group flex h-full flex-col rounded-[1.75rem] bg-white p-2.5 ring-1 ring-line transition max-md:shadow-[0_18px_40px_-22px_rgb(19_34_61/0.45)] max-md:ring-ink/12-[transform,box-shadow] duration-300 ring-inset hover:-translate-y-1 hover:shadow-lift">
+                    <div className="group max-md:ring-ink/12-[transform,box-shadow] flex h-full flex-col rounded-[1.75rem] bg-white p-2.5 ring-1 ring-line transition duration-300 ring-inset hover:-translate-y-1 hover:shadow-lift max-md:shadow-[0_18px_40px_-22px_rgb(18_19_15/0.45)]">
                       {/* Mini görsel */}
                       <div
                         aria-hidden
-                        className="relative h-44 overflow-hidden rounded-[1.35rem] bg-gradient-to-br from-sky-wash to-paper"
+                        className="relative h-44 overflow-hidden rounded-[1.35rem] bg-paper"
                       >
-                        <div className="absolute inset-0 [background:radial-gradient(18rem_10rem_at_80%_0%,rgb(45_155_240/0.18),transparent_70%)]" />
                         {i === 0 && <ChatVisual />}
                         {i === 1 && <CompareVisual />}
                         {i === 2 && <PolicyVisual />}
@@ -85,7 +84,7 @@ export function Process() {
 
                       <div className="flex flex-1 flex-col px-4 pt-6 pb-4">
                         <div className="flex items-center gap-3">
-                          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_10px_20px_-10px_rgb(20_102_214/0.8)]">
+                          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_10px_20px_-10px_rgb(194_55_13/0.8)]">
                             <StepIcon className="size-5" aria-hidden />
                           </span>
                           <span className="rounded-full bg-sky-wash px-2.5 py-1 text-xs font-semibold text-brand md:hidden">
@@ -123,7 +122,7 @@ export function Process() {
 /** Görseller için ortak telefon çerçevesi (alttan taşar) */
 function Phone({ screen, children }: { screen: string; children: React.ReactNode }) {
   return (
-    <div className="absolute top-4 left-1/2 w-[72%] max-w-[16rem] -translate-x-1/2 rounded-t-[1.9rem] bg-ink p-[5px] pb-0 shadow-[0_24px_48px_-20px_rgb(19_34_61/0.6)] transition-transform duration-500 group-hover:-translate-y-1.5">
+    <div className="absolute top-4 left-1/2 w-[72%] max-w-[16rem] -translate-x-1/2 rounded-t-[1.9rem] bg-ink p-[5px] pb-0 shadow-[0_24px_48px_-20px_rgb(18_19_15/0.6)] transition-transform duration-500 group-hover:-translate-y-1.5">
       <div className={`relative h-[11.5rem] overflow-hidden rounded-t-[1.6rem] ${screen}`}>
         <span className="absolute top-1.5 left-1/2 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-ink" />
         {children}
@@ -135,7 +134,7 @@ function Phone({ screen, children }: { screen: string; children: React.ReactNode
 /** Uygulama başlığı: ikon + iki satır metin */
 function PhoneHeader({ icon, title, sub }: { icon: React.ReactNode; title: string; sub: string }) {
   return (
-    <div className="flex items-center gap-2 bg-white px-3 pt-7 pb-2 shadow-[0_1px_0_rgb(19_34_61/0.06)]">
+    <div className="flex items-center gap-2 bg-white px-3 pt-7 pb-2 shadow-[0_1px_0_rgb(18_19_15/0.06)]">
       {icon}
       <span className="leading-none">
         <span className="block text-[0.6875rem] font-semibold text-ink">{title}</span>
@@ -199,13 +198,13 @@ function CompareVisual() {
           key={o.name}
           className={
             o.best
-              ? "offer offer-best relative w-[36%] max-w-[8.5rem] rounded-2xl bg-white p-2.5 ring-2 ring-brand transition-transform duration-500 group-hover:-translate-y-1"
+              ? "offer offer-best relative w-[36%] max-w-[8.5rem] rounded-2xl bg-white p-2.5 ring-2 ring-success transition-transform duration-500 group-hover:-translate-y-1"
               : "offer w-[30%] max-w-[7rem] rounded-2xl bg-white/85 p-2.5 shadow-sm ring-1 ring-line"
           }
           style={{ "--d": `${0.15 + i * 0.12}s` } as React.CSSProperties}
         >
           {o.best && (
-            <span className="offer-badge absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-brand px-2 py-0.5 text-[0.5625rem] font-semibold whitespace-nowrap text-white shadow-sm">
+            <span className="offer-badge absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-success px-2 py-0.5 text-[0.5625rem] font-semibold whitespace-nowrap text-white shadow-sm">
               En uygun
             </span>
           )}
@@ -213,7 +212,7 @@ function CompareVisual() {
             <span
               className={
                 o.best
-                  ? "grid size-5 place-items-center rounded-md bg-gradient-to-br from-brand to-sky text-[0.5625rem] font-bold text-white"
+                  ? "grid size-5 place-items-center rounded-md bg-success text-[0.5625rem] font-bold text-white"
                   : "grid size-5 place-items-center rounded-md bg-paper text-[0.5625rem] font-bold text-ink-soft ring-1 ring-line"
               }
             >
@@ -222,7 +221,7 @@ function CompareVisual() {
             <span
               className={
                 o.best
-                  ? "text-[0.625rem] font-semibold text-brand-strong"
+                  ? "text-[0.625rem] font-semibold text-success"
                   : "text-[0.625rem] font-semibold text-ink-soft"
               }
             >
@@ -234,7 +233,7 @@ function CompareVisual() {
           </p>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line">
             <span
-              className={`offer-bar block h-full origin-left rounded-full bg-gradient-to-r from-brand to-sky ${o.price}`}
+              className={`offer-bar block h-full origin-left rounded-full ${o.best ? "bg-success" : "bg-muted/60"} ${o.price}`}
             />
           </div>
           <p className="mt-2 text-[0.5rem] font-semibold tracking-wide text-muted uppercase">
@@ -242,7 +241,7 @@ function CompareVisual() {
           </p>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line">
             <span
-              className={`offer-bar block h-full origin-left rounded-full ${o.best ? "bg-success" : "bg-ink-soft/40"} ${o.cover}`}
+              className={`offer-bar block h-full origin-left rounded-full ${o.best ? "bg-success" : "bg-muted/60"} ${o.cover}`}
             />
           </div>
           <div className="mt-2.5 space-y-1">
@@ -269,7 +268,7 @@ function PolicyVisual() {
     <InView className="policy absolute inset-0">
       {/* Arkadaki sayfa */}
       <div className="absolute top-6 left-1/2 h-[12rem] w-[62%] max-w-[15rem] -translate-x-[46%] rotate-[4deg] rounded-md bg-white/70 ring-1 ring-line" />
-      <div className="policy-sheet absolute top-3 left-1/2 h-[12rem] w-[62%] max-w-[15rem] -translate-x-1/2 -rotate-[2deg] rounded-md bg-white px-3.5 pt-3 shadow-[0_24px_48px_-22px_rgb(19_34_61/0.55)] ring-1 ring-line transition-transform duration-500 group-hover:rotate-0">
+      <div className="policy-sheet absolute top-3 left-1/2 h-[12rem] w-[62%] max-w-[15rem] -translate-x-1/2 -rotate-[2deg] rounded-md bg-white px-3.5 pt-3 shadow-[0_24px_48px_-22px_rgb(18_19_15/0.55)] ring-1 ring-line transition-transform duration-500 group-hover:rotate-0">
         {/* Belge başlığı */}
         <div className="flex items-start justify-between gap-2 border-b border-line pb-2">
           <div className="flex items-center gap-1.5">

@@ -10,8 +10,7 @@ const base =
   "group/btn inline-flex items-center justify-center gap-2.5 rounded-control font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-60"
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-brand text-white hover:bg-brand-strong shadow-[0_10px_24px_-12px_rgb(20_102_214/0.8)]",
+  primary: "bg-brand text-white hover:bg-brand-strong shadow-[0_10px_24px_-12px_rgb(15_82_87/0.8)]",
   secondary: "bg-surface text-ink ring-1 ring-line ring-inset hover:ring-ink/30 hover:bg-white",
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-strong",
   ghost: "text-ink hover:bg-ink/5",

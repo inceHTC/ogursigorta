@@ -25,17 +25,9 @@ export function Quote({ title, defaultType }: { title?: string; defaultType?: st
     >
       <Container>
         <Reveal>
-          <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_80px_-40px_rgb(19_34_61/0.35)] ring-1 ring-line lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_80px_-40px_rgb(18_19_15/0.35)] ring-1 ring-line lg:grid-cols-[0.8fr_1.2fr]">
             {/* Bilgi paneli */}
             <div className="relative isolate flex flex-col overflow-hidden bg-ink p-8 text-white sm:p-10 lg:p-12">
-              <div
-                aria-hidden
-                className="absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-brand/40 blur-3xl"
-              />
-              <div
-                aria-hidden
-                className="absolute -right-24 -bottom-24 -z-10 size-72 rounded-full bg-sky/25 blur-3xl"
-              />
               <h2
                 id="teklif-baslik"
                 className="text-[clamp(2rem,1.5rem+2vw,3rem)] leading-[1.05] font-semibold tracking-[-0.035em]"
@@ -46,7 +38,7 @@ export function Quote({ title, defaultType }: { title?: string; defaultType?: st
               <ul className="mt-8 space-y-3.5">
                 {benefits.map((b) => (
                   <li key={b} className="flex items-start gap-3">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white/10 text-sky-200 ring-1 ring-white/20 ring-inset">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white/10 text-sky-soft ring-1 ring-white/20 ring-inset">
                       <Check className="size-3.5" strokeWidth={3} aria-hidden />
                     </span>
                     <span className="text-white/90">{b}</span>

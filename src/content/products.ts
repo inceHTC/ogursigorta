@@ -30,6 +30,8 @@ export type Product = {
   description: string
   icon: ProductIcon
   image: { src: string; alt: string }
+  /** Verilirse yalnız hizmet detay sayfasında `image` yerine gösterilir */
+  detailImage?: { src: string; alt: string }
 }
 
 export const products: Product[] = [
@@ -43,6 +45,10 @@ export const products: Product[] = [
       "Aracınızı kaza, hırsızlık ve doğal afetlere karşı koruyan kasko ile zorunlu trafik sigortanızın yenilemesini birlikte takip ederiz.",
     icon: "car",
     image: { src: "/images/kasko.webp", alt: "Ağaçlı bir caddede park etmiş siyah bir sedan" },
+    detailImage: {
+      src: "/images/kasko-trafik.webp",
+      alt: "Otoyolda hafif hasarlı bir aracın başında telefonla fotoğraf çeken sürücü ve tutanak dolduran yelekli eksper",
+    },
   },
   {
     slug: "dask-konut",
@@ -54,6 +60,10 @@ export const products: Product[] = [
       "Zorunlu deprem sigortası DASK'ın yanında evinizi ve eşyalarınızı yangın, su baskını ve hırsızlığa karşı güvenceye alan konut poliçeleri.",
     icon: "house",
     image: { src: "/images/dask.webp", alt: "Taş ve ahşap cepheli, bahçeli bir ev" },
+    detailImage: {
+      src: "/images/deprep-sigorta.webp",
+      alt: "Depremde duvarları çatlamış ve çatısı hasar görmüş bir evin önünde baretli eksper ile ev sahibi",
+    },
   },
   {
     slug: "tamamlayici-saglik",
@@ -68,6 +78,10 @@ export const products: Product[] = [
       src: "/images/tamamlayicisaglik.webp",
       alt: "Aydınlık bir muayene odasında hastasıyla konuşan doktor",
     },
+    detailImage: {
+      src: "/images/saglik.webp",
+      alt: "Özel hastanenin hasta kabul masasında görevliyle evrakları inceleyen bir çift",
+    },
   },
   {
     slug: "is-yeri",
@@ -79,6 +93,10 @@ export const products: Product[] = [
       "Dükkân, ofis ve depolar için yangın, hırsızlık, makine kırılması ve üçüncü kişilere karşı sorumluluk teminatları.",
     icon: "building",
     image: { src: "/images/isyeri.webp", alt: "Şehir manzaralı geniş bir ofis" },
+    detailImage: {
+      src: "/images/isyeridetay.webp",
+      alt: "Marangoz atölyesinde iş yeri sahibiyle konuşan, elinde dosya tutan sigorta danışmanı",
+    },
   },
   {
     slug: "seyahat-saglik",
@@ -90,6 +108,10 @@ export const products: Product[] = [
       "Yurt dışında acil tedavi ve nakil masraflarını karşılayan, vize başvurusu için istenen teminatlarla düzenlenen poliçeler.",
     icon: "plane",
     image: { src: "/images/seyahat.webp", alt: "Havalimanında uçağı izleyen valizli bir yolcu" },
+    detailImage: {
+      src: "/images/seyahatdetay.webp",
+      alt: "Havalimanında pasaportlarıyla danışma masasındaki görevliden bilgi alan valizli bir çift",
+    },
   },
   {
     slug: "nakliyat",
@@ -101,6 +123,10 @@ export const products: Product[] = [
       "Yurt içi ve uluslararası taşımalarda yükünüzü kaza, hasar ve kayba karşı koruyan emtia poliçeleri.",
     icon: "truck",
     image: { src: "/images/nakliyat.webp", alt: "Limanda konteynerlerin önünden geçen bir tır" },
+    detailImage: {
+      src: "/images/nakliyatdetay.webp",
+      alt: "Depoda kamyona yüklenen paletlerin önünde yelekli sorumluyla konuşan, elinde dosya tutan sigorta danışmanı",
+    },
   },
   {
     slug: "ferdi-kaza",
@@ -112,6 +138,10 @@ export const products: Product[] = [
       "Kaza sonucu oluşan vefat, kalıcı sakatlık ve tedavi masraflarına karşı sizi ve ailenizi güvenceye alır.",
     icon: "shield-plus",
     image: { src: "/images/ferdikaza.webp", alt: "Parkta çocuğuyla el ele yürüyen bir aile" },
+    detailImage: {
+      src: "/images/ferdikazadetay.webp",
+      alt: "Evinde ayağı ortezli, koltuk değnekleri yanında duran bir adamla evrakları inceleyen sigorta danışmanı",
+    },
   },
   {
     slug: "ozel-riskler",

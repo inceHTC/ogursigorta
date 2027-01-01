@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Plus_Jakarta_Sans } from "next/font/google"
+import { Poppins } from "next/font/google"
 import { CookieNotice } from "@/components/layout/cookie-notice"
+import { SmoothScroll } from "@/components/motion/smooth-scroll"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
 import { JsonLd } from "@/components/ui/json-ld"
@@ -8,16 +9,11 @@ import { products } from "@/content/products"
 import { contact, site } from "@/content/site"
 import "./globals.css"
 
-const geist = Geist({
-  variable: "--font-geist",
+/** Tek aile: Poppins (başlıklar 600-800, gövde 400, üst etiketler 200) */
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin", "latin-ext"],
-  display: "swap",
-})
-
-/** Başlıklar: geometrik, sıcak bir sans (gövde metni Geist) */
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin", "latin-ext"],
+  weight: ["200", "400", "500", "600", "700", "800"],
   display: "swap",
 })
 
@@ -110,11 +106,7 @@ const websiteLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="tr"
-      data-scroll-behavior="smooth"
-      className={`${geist.variable} ${jakarta.variable} antialiased`}
-    >
+    <html lang="tr" className={`${poppins.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <JsonLd data={jsonLd} />
         <JsonLd data={websiteLd} />
@@ -124,6 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <CookieNotice />
+        <SmoothScroll />
       </body>
     </html>
   )

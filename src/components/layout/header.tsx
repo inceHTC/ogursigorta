@@ -11,6 +11,7 @@ import { Logo } from "@/components/ui/logo"
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon"
 import { products, serviceGroups } from "@/content/products"
 import { contact, nav, whatsappUrl } from "@/content/site"
+import { lockScroll } from "@/lib/smooth-scroll"
 import { cn } from "@/lib/utils"
 
 /** Açılır menüyü (mega menü) taşıyan menü öğesi */
@@ -81,7 +82,7 @@ export function Header() {
   }
   const closeMegaSoon = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return
-    closeTimer.current = window.setTimeout(() => setMega(false), 160)
+    closeTimer.current = window.setTimeout(() => setMega(false), 100)
   }
 
   // Mobil menü: Escape ile kapanır, açıkken sayfa kaymaz, odak panele geçer
@@ -97,11 +98,13 @@ export function Header() {
     document.addEventListener("keydown", onKey)
     window.addEventListener("resize", onResize)
     document.documentElement.style.overflow = "hidden"
+    lockScroll(true)
     panelRef.current?.querySelector<HTMLElement>("a")?.focus()
     return () => {
       document.removeEventListener("keydown", onKey)
       window.removeEventListener("resize", onResize)
       document.documentElement.style.overflow = ""
+      lockScroll(false)
     }
   }, [open])
 
@@ -128,7 +131,7 @@ export function Header() {
           ))}
           <a
             href={contact.phone.href}
-            className="ml-auto inline-flex h-full items-center gap-2 font-semibold text-white hover:text-sky-200"
+            className="ml-auto inline-flex h-full items-center gap-2 font-semibold text-white hover:text-sky-soft"
           >
             <Phone className="size-3.5" aria-hidden />
             {contact.phone.display}
@@ -139,8 +142,8 @@ export function Header() {
         className={cn(
           "sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
           scrolled || open
-            ? "bg-white/85 shadow-header backdrop-blur-xl backdrop-saturate-150"
-            : "bg-white",
+            ? "bg-paper/85 shadow-header backdrop-blur-xl backdrop-saturate-150"
+            : "bg-paper",
         )}
       >
         <Container className={cn("flex h-[4.5rem] items-center gap-3 sm:gap-6")}>
@@ -334,12 +337,13 @@ function MegaMenu({ open, onNavigate }: { open: boolean; onNavigate: () => void 
     <div
       id="hizmetler-menu"
       className={cn(
-        "absolute inset-x-0 top-full pt-2 transition-[opacity,translate,visibility] duration-200 ease-out",
+        // Dış kutu tam genişlik ama fareye kapalı: yalnız beyaz kart menüyü açık tutar
+        "pointer-events-none absolute inset-x-0 top-full pt-2 transition-[opacity,translate,visibility] duration-150 ease-out",
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
       )}
     >
       <Container>
-        <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_17.5rem] gap-8 rounded-[1.75rem] bg-white p-8 shadow-[0_32px_64px_-24px_rgb(19_34_61/0.35)] ring-1 ring-line">
+        <div className="pointer-events-auto grid grid-cols-[repeat(4,minmax(0,1fr))_17.5rem] gap-8 rounded-[1.75rem] bg-white p-8 shadow-[0_32px_64px_-24px_rgb(16_32_29/0.35)] ring-1 ring-line">
           {groups.map((g) => (
             <div key={g.id}>
               <p className="text-sm font-medium text-muted">{g.label}</p>

@@ -1,15 +1,12 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight, Check, CircleCheck, ShieldCheck } from "lucide-react"
+import { ArrowDown, ArrowRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
-import { Icon } from "@/components/ui/icon"
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon"
 import { hero } from "@/content/home"
-import { insurers } from "@/content/insurers"
 import { products } from "@/content/products"
 import { whatsappUrl } from "@/content/site"
 import { cn } from "@/lib/utils"
@@ -19,52 +16,98 @@ const items = hero.words.map((w) => {
   return { ...w, product, image: "image" in w ? w.image : product.image }
 })
 const N = items.length
-/** Güven satırındaki logo yuvarlakları */
-const stack = insurers.filter((i) => i.logo).slice(0, 4)
-const INTERVAL = 2200
+/** Her sahnenin kaydırma payı (ekran yüksekliği cinsinden) */
+const SCENE_SVH = 80
+/** Kaydırma olmadan sahnelerin kendiliğinden geçiş süresi */
+const AUTO_MS = 5000
 
 /**
- * Hero: solda başlık, sağda katmanlı kompozisyon.
+ * Hero: ekrana sabitlenen tam ekran fotoğraf sahneleri.
  *
- * - Başlıktaki kelime, büyük fotoğraf ve "teklifiniz hazır" kartı birkaç
- *   saniyede bir birlikte değişir.
- * - Kartlar hafifçe süzülür; sayfa kaydırıldıkça her katman farklı hızda
- *   kayar (--s: 0→1, JS yazar, dönüşümleri CSS hesaplar).
- * - Sunucu HTML'i ilk hâli gösterir.
+ * - Bölüm N sahne boyu uzundur; içindeki sahne `sticky` ile ekranda kalır.
+ * - Kaydırdıkça Araç → Ev → Sağlık → İş sahnesi gelir: fotoğraf, başlıktaki
+ *   kelime ve açıklama değişir. Alttaki ince çizgiler ilerlemeyi gösterir.
+ * - Kaydırılmasa da sahneler AUTO_MS'de bir kendiliğinden geçer; alttaki çizgi
+ *   sıradaki geçişe kalan süreyi doldurarak gösterir. Hero ekranda değilken veya
+ *   sekme arka plandayken durur.
+ * - Yazılar sol altta, fotoğrafın alttan koyulaşan kısmında durur.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
   const [index, setIndex] = useState(0)
-  // Döngü: sekme görünürken ve hero ekrandayken
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      const el = ref.current
-      const visible = el ? el.getBoundingClientRect().bottom > 0 : true
-      if (document.visibilityState === "visible" && visible) setIndex((i) => (i + 1) % N)
-    }, INTERVAL)
-    return () => window.clearInterval(id)
-  }, [])
+  /** İlk kelime değişti mi (çizginin ilk açılıştaki gecikmesi daha uzun) */
+  const [changed, setChanged] = useState(false)
+  /** Hero görünür değilse veya sekme gizliyse otomatik geçiş durur */
+  const [paused, setPaused] = useState(false)
 
-  // Kaydırma → --s (yalnız hero görünürken)
+  const show = (i: number) => {
+    setIndex(i)
+    if (i !== 0) setChanged(true)
+  }
+
   useEffect(() => {
     const el = ref.current
     if (!el) return
     let frame = 0
+    /** Son kaydırma sahnesi: yalnız kaydırma başka sahneye geçince değiştir, otomatik geçişi ezme */
+    let lastScrollScene = -1
     const update = () => {
       frame = 0
-      const h = el.offsetHeight || 1
-      const s = Math.min(1, Math.max(0, window.scrollY / h))
-      el.style.setProperty("--s", s.toFixed(4))
+      const scrollable = el.offsetHeight - window.innerHeight
+      const total = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / (scrollable || 1)))
+      const pos = total * N
+      const i = Math.min(N - 1, Math.floor(pos))
+      el.style.setProperty("--p", Math.min(1, pos - i).toFixed(4))
+      el.style.setProperty("--total", total.toFixed(4))
+      if (i !== lastScrollScene) {
+        const first = lastScrollScene === -1
+        lastScrollScene = i
+        if (!first || i !== 0) {
+          setIndex(i)
+          if (i !== 0) setChanged(true)
+        }
+      }
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
     }
+    update()
     window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
     }
   }, [])
+
+  /** Görünürlük: hero ekran dışındayken veya sekme gizliyken otomatik geçişi durdur */
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let visible = true
+    const sync = () => setPaused(!visible || document.hidden)
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    io.observe(el)
+    document.addEventListener("visibilitychange", sync)
+    return () => {
+      io.disconnect()
+      document.removeEventListener("visibilitychange", sync)
+    }
+  }, [])
+
+  /** Otomatik geçiş: her sahne değişiminde süre baştan başlar */
+  useEffect(() => {
+    if (paused) return
+    const t = window.setTimeout(() => {
+      setIndex((index + 1) % N)
+      setChanged(true)
+    }, AUTO_MS)
+    return () => window.clearTimeout(t)
+  }, [index, paused])
 
   const current = items[index]
 
@@ -72,207 +115,146 @@ export function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-baslik"
-      className="hero relative isolate overflow-hidden bg-surface"
+      className="hero relative bg-ink"
+      style={{ height: `calc(100svh + ${(N - 1) * SCENE_SVH}svh)` }}
     >
-      {/* Zemin: yavaş hareket eden renk lekeleri + noktalı doku */}
-      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="hero-blob absolute -top-32 right-[-10%] size-[38rem] rounded-full bg-sky/25 blur-[110px]" />
-        <div className="hero-blob hero-blob-2 absolute top-1/3 -left-40 size-[30rem] rounded-full bg-brand/15 blur-[110px]" />
-        <div className="hero-dots absolute inset-0" />
-      </div>
+      <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] overflow-hidden text-white">
+        {/* Fotoğraflar */}
+        <div className="absolute inset-0">
+          {items.map((it, i) => (
+            <div
+              key={it.product.slug}
+              data-active={i === index || undefined}
+              className={cn(
+                "hero-scene absolute inset-0 transition-opacity duration-[900ms] ease-out",
+                i === index ? "opacity-100" : "opacity-0",
+              )}
+            >
+              <Image
+                src={it.image.src}
+                alt={i === index ? it.image.alt : ""}
+                fill
+                sizes="100vw"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "low"}
+                className="hero-bg object-cover"
+              />
+            </div>
+          ))}
+          {/* Okunaklılık: alttan ve soldan koyulaşma */}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-ink/15 to-transparent" />
+        </div>
 
-      <Container className="grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 pb-16 sm:pt-14 lg:min-h-[calc(100svh-6.75rem)] lg:grid-cols-[1fr_1.05fr] lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-10 lg:gap-y-8 lg:py-12">
-        {/* Metin (mobilde: başlık → görsel → butonlar sırası) */}
-        <div className="relative z-10 max-w-[38rem] lg:col-start-1 lg:row-start-1 lg:self-end">
-          <h1 id="hero-baslik" className="sr-only">
-            {hero.srTitle}
-          </h1>
-          <p
-            className="inline-flex animate-fade-up items-center gap-2 rounded-full bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-muted ring-1 ring-line backdrop-blur"
-            style={{ animationDelay: "0.05s" }}
-          >
-            <span className="grid size-5 place-items-center rounded-full bg-gradient-to-br from-brand to-sky text-white">
-              <ShieldCheck className="size-3" aria-hidden />
-            </span>
-            {hero.kicker}
-          </p>
+        <Container className="relative flex h-full flex-col justify-end pb-6 max-sm:pb-10 lg:pb-14">
+          <div data-enter className="max-w-[46rem]">
+            <h1 id="hero-baslik" className="sr-only">
+              {hero.srTitle}
+            </h1>
 
-          <p
-            aria-hidden
-            className="mt-6 font-display text-[clamp(3.25rem,1.4rem+5.4vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.045em] text-ink max-sm:text-[clamp(3rem,16.5vw,5.75rem)]"
-          >
-            <span className="line-mask">
-              <span className="block animate-line-up" style={{ animationDelay: "0.12s" }}>
-                <span key={current.word} className="hero-word block animate-word-in">
-                  {current.word}
+            <p className="flex animate-fade-up items-center gap-3 text-xs font-extralight tracking-[0.22em] text-white/80 uppercase sm:text-sm">
+              <span className="tabular-nums">0{index + 1}</span>
+              <span aria-hidden className="h-px w-8 bg-white/40" />
+              <span key={current.product.slug} className="animate-fade-up">
+                {current.product.short}
+              </span>
+            </p>
+
+            <p
+              aria-hidden
+              className="mt-5 text-[clamp(3.125rem,1.6rem+5.2vw,6.5rem)] leading-[1] font-semibold tracking-[-0.045em]"
+            >
+              <span className="line-mask">
+                <span className="block animate-line-up" style={{ animationDelay: "0.1s" }}>
+                  <span key={current.word} className="block animate-word-in">
+                    {current.word}
+                  </span>
                 </span>
               </span>
-            </span>
-            <span className="line-mask">
-              <span
-                className="relative block w-fit animate-line-up"
-                style={{ animationDelay: "0.22s" }}
-              >
-                {hero.titleAfter}
-                {/* El çizimi vurgu çizgisi (soldan sağa çizilir) */}
+              <span className="relative block w-fit">
+                <span className="line-mask">
+                  <span
+                    className="block animate-line-up text-silver"
+                    style={{ animationDelay: "0.2s" }}
+                  >
+                    {hero.titleAfter}
+                  </span>
+                </span>
+                {/* Fırça çizgisi: kelime her değiştiğinde soldan sağa, kalından inceye çizilir */}
                 <svg
-                  className="hero-underline absolute -bottom-[0.12em] left-0 h-[0.22em] w-[92%] text-sky"
+                  key={current.word}
+                  aria-hidden
+                  className="hero-underline absolute -bottom-[0.18em] left-0 h-[0.26em] w-full text-accent"
+                  style={{ animationDelay: changed ? "0.3s" : "0.9s" }}
                   viewBox="0 0 300 20"
                   preserveAspectRatio="none"
                 >
-                  {/* Fırça darbesi: solda dolgun, sağa doğru incelip sivri biter */}
                   <path
                     d="M4 12.5 C 70 1.5, 150 2, 299 9.5 C 150 6.5, 72 9.5, 6 18 C 2.5 18.5, 1 14, 4 12.5 Z"
                     fill="currentColor"
                   />
                 </svg>
               </span>
-            </span>
-          </p>
+            </p>
 
-          {/* Açıklama animasyonsuz: sunucu HTML'iyle hemen çizilir (LCP) */}
-          <p className="mt-6 max-w-[32rem] text-lead text-muted max-sm:text-body">{hero.lead}</p>
-        </div>
-
-        {/* Butonlar ve kısa bilgiler: mobilde görselin altında */}
-        <div className="relative z-10 order-last max-w-[38rem] lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start">
-          <div className="flex animate-fade-up gap-2.5 sm:gap-3" style={{ animationDelay: "0.5s" }}>
-            <Button href="/iletisim#teklif" size="lg" className="max-sm:h-12 max-sm:px-5">
-              {hero.primaryCta}
-              <ArrowRight
-                className="size-5 transition-transform group-hover/btn:translate-x-0.5 max-sm:hidden"
-                aria-hidden
-              />
-            </Button>
-            <Button
-              href={whatsappUrl()}
-              variant="secondary"
-              size="lg"
-              className="max-sm:h-12 max-sm:px-5"
-            >
-              <WhatsAppIcon className="size-5 text-whatsapp" />
-              <span className="sm:hidden">WhatsApp</span>
-              <span className="max-sm:hidden">{hero.whatsappCta}</span>
-            </Button>
-          </div>
-
-          {/* Güven satırı: anlaşmalı şirket logoları */}
-          <Link
-            href="/acentelikler"
-            className="group mt-8 flex w-fit animate-fade-up items-center gap-4 lg:mt-10"
-            style={{ animationDelay: "0.55s" }}
-          >
-            <span className="flex -space-x-2.5">
-              {stack.map((l) => (
-                <span
-                  key={l.name}
-                  className="grid h-11 w-[4.25rem] place-items-center overflow-hidden rounded-xl bg-white px-2 shadow-[0_4px_12px_-4px_rgb(19_34_61/0.25)] ring-1 ring-line transition-transform group-hover:-translate-y-0.5 max-sm:w-14"
-                >
-                  <Image
-                    src={l.logo!}
-                    alt=""
-                    width={60}
-                    height={24}
-                    className="h-auto max-h-5 w-auto max-w-full object-contain"
-                  />
-                </span>
-              ))}
-              <span className="grid h-11 w-12 place-items-center rounded-xl bg-ink text-xs font-semibold text-white ring-1 ring-ink">
-                +{insurers.length - stack.length}
-              </span>
-            </span>
-            <span className="text-[0.9375rem] leading-snug">
-              <span className="block font-semibold text-ink">
-                {insurers.length} anlaşmalı sigorta şirketi
-              </span>
-              <span className="block text-sm text-muted transition-colors group-hover:text-brand">
-                Tümünü görün
-              </span>
-            </span>
-          </Link>
-
-          <ul
-            className="mt-6 flex animate-fade-up flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem] text-muted"
-            style={{ animationDelay: "0.65s" }}
-          >
-            {hero.facts.map((f) => (
-              <li key={f} className="inline-flex items-center gap-2">
-                <span className="grid size-5 place-items-center rounded-full bg-sky-wash text-brand">
-                  <Check className="size-3" strokeWidth={3} aria-hidden />
-                </span>
-                {f}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Kompozisyon: tek fotoğraf ve bir kart */}
-        <div className="relative mx-auto w-full max-w-[36rem] pb-28 sm:pb-32 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-none lg:self-center lg:pr-6">
-          <div className="hero-layer-a animate-pop relative aspect-[4/3.4] overflow-hidden rounded-[2.25rem] bg-stone shadow-[0_50px_100px_-40px_rgb(19_34_61/0.5)] ring-1 ring-white/60 lg:aspect-[4/3.6]">
-            {items.map((it, i) => (
-              <Image
-                key={it.product.slug}
-                src={it.image.src}
-                alt={i === index ? it.image.alt : ""}
-                fill
-                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 36rem, 92vw"
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : "low"}
-                className={cn(
-                  "object-cover transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  i === index ? "scale-100 opacity-100" : "scale-105 opacity-0",
-                )}
-              />
-            ))}
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"
-            />
-
-
-            {/* Hizmet adı (alt) */}
             <p
               key={current.product.slug}
-              className="absolute bottom-5 left-5 animate-fade-up text-sm font-semibold text-white/90 max-sm:hidden"
+              className="mt-5 min-h-[5.1em] max-w-[36rem] animate-fade-up text-body font-light text-white/75 sm:text-lead"
             >
-              {current.product.short}
+              {current.product.description}
             </p>
-          </div>
 
-          {/* Kart: teklifiniz hazır (fotoğrafın sağ altından taşar) */}
-          <div
-            className="hero-layer-c animate-pop absolute right-4 bottom-0 w-[15.5rem] sm:w-[17rem] lg:-right-6"
-            style={{ animationDelay: "0.45s" }}
-          >
-            <div className="hero-float rounded-2xl bg-white/90 p-4 shadow-[0_24px_48px_-20px_rgb(19_34_61/0.4)] ring-1 ring-white/70 backdrop-blur-xl backdrop-saturate-150">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white">
-                  <Icon name={current.product.icon} className="size-5" />
-                </span>
-                <p
-                  key={current.quote}
-                  className="animate-fade-up text-[0.9375rem] leading-tight font-semibold text-ink"
-                >
-                  {current.quote}
-                  <span className="block text-sm font-medium text-success">{hero.card.ready}</span>
-                </p>
-              </div>
-              <ul key={index} className="mt-3.5 space-y-2 border-t border-line pt-3.5">
-                {hero.card.steps.map((step, i) => (
-                  <li
-                    key={step}
-                    className="hero-step flex items-center gap-2 text-sm text-ink-soft"
-                    style={{ animationDelay: `${0.35 + i * 0.35}s` }}
-                  >
-                    <CircleCheck className="size-4 shrink-0 text-success" aria-hidden />
-                    {step}
-                  </li>
-                ))}
-              </ul>
+            <div
+              className="mt-6 flex animate-fade-up flex-wrap gap-3 max-sm:mt-8 max-sm:grid max-sm:grid-cols-2"
+              style={{ animationDelay: "0.35s" }}
+            >
+              <Button href="/iletisim#teklif" size="lg" className="max-sm:px-3">
+                {hero.primaryCta}
+                <ArrowRight
+                  className="size-4 transition-transform group-hover/btn:translate-x-0.5 max-sm:hidden"
+                  aria-hidden
+                />
+              </Button>
+              <Button
+                href={whatsappUrl()}
+                variant="ghost"
+                size="lg"
+                className="text-white ring-1 ring-white/40 ring-inset hover:bg-white hover:text-ink max-sm:px-3"
+              >
+                <WhatsAppIcon className="size-4" />
+                <span className="sm:hidden">WhatsApp</span>
+                <span className="max-sm:hidden">{hero.whatsappCta}</span>
+              </Button>
             </div>
           </div>
-        </div>
-      </Container>
+
+          {/* Sahne adları: aktif sahne beyaz, tıklayınca o sahneye geçer */}
+          <div className="mt-10 flex items-end gap-8 max-sm:hidden lg:mt-14">
+            <ol className="grid flex-1 grid-cols-4 gap-3 sm:gap-6" aria-label="Hizmetler">
+              {items.map((it, i) => (
+                <li key={it.product.slug}>
+                  <button
+                    type="button"
+                    onClick={() => show(i)}
+                    aria-current={i === index ? "step" : undefined}
+                    aria-label={it.product.short}
+                    className={cn(
+                      "block min-h-11 w-full pb-1 text-left text-[0.6875rem] font-medium tracking-[0.14em] uppercase transition-colors",
+                      i === index ? "text-white" : "text-white/45 hover:text-white/80",
+                    )}
+                  >
+                    <span className="block truncate max-sm:hidden">{it.product.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <span className="hero-hint hidden items-center gap-2 pb-3 text-[0.6875rem] font-medium tracking-[0.14em] text-white/60 uppercase md:inline-flex">
+              <ArrowDown className="size-3.5 animate-bounce" aria-hidden />
+              Kaydır
+            </span>
+          </div>
+        </Container>
+      </div>
     </section>
   )
 }

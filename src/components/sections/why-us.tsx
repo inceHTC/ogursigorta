@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils"
 
 const tile =
   "group relative overflow-hidden rounded-[1.75rem] ring-1 ring-inset transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-1"
-/** Koyu zeminde yarı saydam kutu; üzerine gelince mavi parlama */
+/** Koyu zeminde yarı saydam kutu; üzerine gelince ince beyaz çerçeve */
 const glass =
-  "bg-white/[0.04] ring-white/10 hover:bg-white/[0.07] hover:shadow-[0_0_0_1px_rgb(45_155_240/0.45),0_24px_60px_-24px_rgb(45_155_240/0.45)]"
+  "bg-white/[0.04] ring-white/10 hover:bg-white/[0.07] hover:shadow-[0_0_0_1px_rgb(255_255_255/0.18)]"
 
 /**
  * Neden Biz: farklı boyutlarda kutular (bento).
@@ -40,21 +40,13 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
       className="relative isolate overflow-hidden bg-ink py-section text-white"
     >
       <div aria-hidden className="why-grid absolute inset-0 -z-10" />
-      <div
-        aria-hidden
-        className="absolute -top-40 left-1/4 -z-10 h-96 w-[40rem] rounded-full bg-brand/30 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="absolute right-0 bottom-0 -z-10 h-80 w-[30rem] rounded-full bg-sky/15 blur-[120px]"
-      />
       <Container>
         {/* Giriş: ayrı sayfada (/neden-biz) sayfa başı zaten gösterdiği için gizlenir */}
         {intro && (
           <Reveal className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/85 ring-1 ring-white/15 ring-inset">
-                <Sparkles className="size-4 text-sky-200" aria-hidden />
+                <Sparkles className="size-4 text-sky-soft" aria-hidden />
                 {whyUs.kicker}
               </p>
               <h2 id="neden-biz-baslik" className="mt-6 text-h2 font-semibold text-white">
@@ -77,7 +69,7 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
           <div className={cn(tile, glass, "p-7 sm:p-9 md:col-span-2")}>
             <div className="grid gap-8 sm:grid-cols-[1fr_1.05fr] sm:items-center">
               <div>
-                <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_12px_24px_-12px_rgb(20_102_214/0.8)]">
+                <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_12px_24px_-12px_rgb(194_55_13/0.8)]">
                   <Scale className="size-6" aria-hidden />
                 </span>
                 <h3 className="mt-6 text-[1.625rem] leading-tight font-semibold tracking-tight text-white">
@@ -88,7 +80,7 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
               {/* Temsili karşılaştırma görünümü (dekoratif) */}
               <div
                 aria-hidden
-                className="rounded-2xl bg-white p-5 shadow-[0_24px_48px_-28px_rgb(19_34_61/0.4)] ring-1 ring-line"
+                className="rounded-2xl bg-white p-5 shadow-[0_24px_48px_-28px_rgb(18_19_15/0.4)] ring-1 ring-line"
               >
                 {whyUs.compare.rows.map((r, i) => {
                   const best = i === 1
@@ -98,25 +90,28 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
                       key={r}
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-3 py-3",
-                        best && "bg-sky-wash ring-1 ring-brand/30",
+                        best && "bg-success/10 ring-1 ring-success/30",
                       )}
                     >
                       <span
                         className={cn(
                           "w-16 shrink-0 text-sm font-semibold",
-                          best ? "text-brand-strong" : "text-ink-soft",
+                          best ? "text-success" : "text-ink-soft",
                         )}
                       >
                         {r}
                       </span>
                       <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-line">
                         <span
-                          className="trust-line absolute inset-y-0 left-0 origin-left rounded-full bg-gradient-to-r from-brand to-sky"
+                          className={cn(
+                            "trust-line absolute inset-y-0 left-0 origin-left rounded-full",
+                            best ? "bg-success" : "bg-muted/60",
+                          )}
                           style={{ width: widths[i], "--d": `${i * 0.15}s` } as React.CSSProperties}
                         />
                       </span>
                       {best ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[0.6875rem] font-semibold text-white">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-success px-2 py-0.5 text-[0.6875rem] font-semibold text-white">
                           <Check className="size-3" strokeWidth={3} />
                           {whyUs.compare.best}
                         </span>
@@ -134,16 +129,12 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
           <div
             className={cn(
               tile,
-              "flex flex-col bg-gradient-to-b from-brand to-brand-strong p-7 text-white ring-white/15 hover:shadow-[0_24px_60px_-20px_rgb(20_102_214/0.7)] sm:p-9 lg:row-span-2",
+              "flex flex-col bg-white/[0.08] p-7 text-white ring-white/15 hover:bg-white/[0.1] sm:p-9 lg:row-span-2",
             )}
           >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-sky/40 blur-3xl"
-            />
             <span className="relative grid size-12 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/15 ring-inset">
-              <span className="absolute inset-0 animate-ping rounded-2xl bg-sky/25 [animation-duration:2.6s] [animation-iteration-count:3]" />
-              <PhoneCall className="relative size-6 text-sky-200" aria-hidden />
+              <span className="absolute inset-0 animate-ping rounded-2xl bg-white/15 [animation-duration:2.6s] [animation-iteration-count:3]" />
+              <PhoneCall className="relative size-6 text-sky-soft" aria-hidden />
             </span>
             <h3 className="relative mt-6 text-[1.625rem] leading-tight font-semibold tracking-tight">
               {whyUs.claims.title}
@@ -158,7 +149,7 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
                       className="absolute top-9 bottom-0 left-[1.0625rem] w-px bg-white/15"
                     />
                   )}
-                  <span className="grid size-[2.125rem] shrink-0 place-items-center rounded-full bg-white/10 text-sm font-semibold text-sky-200 ring-1 ring-white/20 ring-inset">
+                  <span className="grid size-[2.125rem] shrink-0 place-items-center rounded-full bg-white/10 text-sm font-semibold text-sky-soft ring-1 ring-white/20 ring-inset">
                     {i + 1}
                   </span>
                   <span className="font-medium">{s}</span>
@@ -201,7 +192,7 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
                 </span>
               ))}
             </span>
-            <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[0.9375rem] font-semibold text-sky-200">
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[0.9375rem] font-semibold text-sky-soft">
               {whyUs.partners.link}
               {rest > 0 && <span className="text-white/60">(+{rest})</span>}
               <ArrowUpRight
@@ -214,7 +205,7 @@ export function WhyUs({ intro = true }: { intro?: boolean } = {}) {
           {/* Küçük kutular */}
           {whyUs.items.map((item) => (
             <div key={item.title} className={cn(tile, glass, "p-7 sm:p-8")}>
-              <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_12px_24px_-12px_rgb(45_155_240/0.8)] transition-transform duration-300 group-hover:-rotate-6">
+              <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_12px_24px_-12px_rgb(242_106_61/0.8)] transition-transform duration-300 group-hover:-rotate-6">
                 <Icon name={item.icon} className="size-6" />
               </span>
               <h3 className="mt-6 text-h3 font-semibold text-white">{item.title}</h3>

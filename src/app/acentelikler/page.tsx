@@ -105,7 +105,7 @@ export default function AgenciesPage() {
               <li key={b.title} className="flex">
                 <Reveal delay={i * 0.07} className="flex w-full">
                   <div className="group w-full rounded-[1.75rem] bg-paper p-7 ring-1 ring-line transition-[transform,box-shadow] duration-300 ring-inset hover:-translate-y-1 hover:shadow-lift sm:p-8">
-                    <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_12px_24px_-12px_rgb(20_102_214/0.8)] transition-transform duration-300 group-hover:-rotate-6">
+                    <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_12px_24px_-12px_rgb(194_55_13/0.8)] transition-transform duration-300 group-hover:-rotate-6">
                       <Icon name={b.icon} className="size-7" />
                     </span>
                     <h3 className="mt-6 text-h3 font-semibold">{b.title}</h3>
@@ -121,11 +121,11 @@ export default function AgenciesPage() {
       {/* Çağrı */}
       <section
         aria-labelledby="cta-baslik"
-        className="relative isolate overflow-hidden bg-brand py-section text-white"
+        className="relative isolate overflow-hidden border-t border-line bg-surface py-section text-ink"
       >
         <svg
           aria-hidden
-          className="absolute -top-1/3 -right-1/4 -z-10 h-[160%] text-white/10"
+          className="absolute -top-1/3 -right-1/4 -z-10 h-[160%] text-ink/[0.06]"
           viewBox="0 0 600 600"
           fill="none"
         >
@@ -138,20 +138,15 @@ export default function AgenciesPage() {
             <h2 id="cta-baslik" className="text-h2 font-semibold">
               {page.ctaTitle}
             </h2>
-            <p className="mt-5 max-w-xl text-lead text-white/80">{page.ctaText}</p>
+            <p className="mt-5 max-w-xl text-lead text-muted">{page.ctaText}</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button href="/iletisim#teklif" variant="secondary" size="lg">
+              <Button href="/iletisim#teklif" size="lg">
                 {page.ctaPrimary}
               </Button>
               <Button href={whatsappUrl(page.whatsappMessage)} variant="whatsapp" size="lg">
                 {page.ctaWhatsapp}
               </Button>
-              <Button
-                href={contact.phone.href}
-                variant="ghost"
-                size="lg"
-                className="text-white ring-1 ring-white/30 ring-inset hover:bg-white/10"
-              >
+              <Button href={contact.phone.href} variant="secondary" size="lg">
                 {contact.phone.display}
               </Button>
             </div>

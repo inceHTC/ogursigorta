@@ -28,11 +28,6 @@ export async function Footer() {
 
   return (
     <footer className="relative isolate overflow-hidden bg-ink text-white/70">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px]"
-      />
-
       <Container className="grid gap-12 pt-20 pb-14 lg:grid-cols-[1.35fr_1fr_1fr_0.9fr] lg:gap-10">
         {/* Marka ve iletişim */}
         <div className="max-w-sm">
@@ -90,12 +85,12 @@ export async function Footer() {
         <div className="space-y-10">
           <FooterList title="Ofis">
             <li className="flex gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-sky-200" aria-hidden />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-sky-soft" aria-hidden />
               <span>{contact.address.full}</span>
             </li>
             {contact.hours.map((h) => (
               <li key={h.days} className="flex gap-2.5">
-                <Clock className="mt-0.5 size-4 shrink-0 text-sky-200" aria-hidden />
+                <Clock className="mt-0.5 size-4 shrink-0 text-sky-soft" aria-hidden />
                 <span>
                   {h.days}
                   <br />
@@ -104,7 +99,7 @@ export async function Footer() {
               </li>
             ))}
             <li className="flex gap-2.5">
-              <Mail className="mt-0.5 size-4 shrink-0 text-sky-200" aria-hidden />
+              <Mail className="mt-0.5 size-4 shrink-0 text-sky-soft" aria-hidden />
               <EmailLink className="text-white/80 hover:text-white" />
             </li>
           </FooterList>

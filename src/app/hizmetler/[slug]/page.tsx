@@ -52,7 +52,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${content.title} | Ogür Sigorta`,
       description: content.metaDescription,
       url: `/hizmetler/${product.slug}`,
-      images: [{ url: product.image.src, alt: product.image.alt }],
+      images: [
+        {
+          url: (product.detailImage ?? product.image).src,
+          alt: (product.detailImage ?? product.image).alt,
+        },
+      ],
     },
   }
 }
@@ -107,8 +112,6 @@ export default async function ServicePage({ params }: Props) {
         className="hero relative isolate overflow-hidden bg-surface"
       >
         <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="hero-blob absolute -top-32 right-[-10%] size-[36rem] rounded-full bg-sky/25 blur-[110px]" />
-          <div className="hero-blob hero-blob-2 absolute top-1/3 -left-40 size-[28rem] rounded-full bg-brand/15 blur-[110px]" />
           <div className="hero-dots absolute inset-0" />
         </div>
         <Container className="pt-10 pb-16 sm:pt-14 lg:pb-24">
@@ -147,10 +150,10 @@ export default async function ServicePage({ params }: Props) {
             </div>
 
             <div className="relative">
-              <div className="animate-pop relative aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-stone shadow-[0_50px_100px_-40px_rgb(19_34_61/0.5)] ring-1 ring-white/60">
+              <div className="animate-pop relative aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-stone shadow-[0_50px_100px_-40px_rgb(18_19_15/0.5)] ring-1 ring-white/60">
                 <Image
-                  src={product.image.src}
-                  alt={product.image.alt}
+                  src={(product.detailImage ?? product.image).src}
+                  alt={(product.detailImage ?? product.image).alt}
                   fill
                   loading="eager"
                   fetchPriority="high"
@@ -163,7 +166,7 @@ export default async function ServicePage({ params }: Props) {
                 />
               </div>
               <div
-                className="animate-pop absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white/80 p-4 pr-6 shadow-[0_24px_48px_-20px_rgb(19_34_61/0.35)] ring-1 ring-white/70 backdrop-blur-xl sm:-left-6"
+                className="animate-pop absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white/80 p-4 pr-6 shadow-[0_24px_48px_-20px_rgb(18_19_15/0.35)] ring-1 ring-white/70 backdrop-blur-xl sm:-left-6"
                 style={{ animationDelay: "0.3s" }}
               >
                 <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white">
@@ -180,7 +183,7 @@ export default async function ServicePage({ params }: Props) {
                 style={{ animationDelay: "0.45s" }}
               >
                 <span className="grid size-8 place-items-center rounded-lg bg-white/10">
-                  <PhoneCall className="size-4 text-sky-200" aria-hidden />
+                  <PhoneCall className="size-4 text-sky-soft" aria-hidden />
                 </span>
                 <span className="text-sm font-semibold">{contact.phone.display}</span>
               </a>
@@ -214,10 +217,6 @@ export default async function ServicePage({ params }: Props) {
         className="relative isolate scroll-mt-32 overflow-hidden bg-ink py-section text-white"
       >
         <div aria-hidden className="why-grid absolute inset-0 -z-10" />
-        <div
-          aria-hidden
-          className="absolute -top-40 right-1/4 -z-10 h-96 w-[40rem] rounded-full bg-brand/30 blur-[120px]"
-        />
         <Container>
           <Reveal className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2 id="teminat-baslik" className="text-h2 font-semibold text-white">
@@ -229,9 +228,9 @@ export default async function ServicePage({ params }: Props) {
             {content.coverages.map((c, i) => (
               <li key={c.title} className="flex">
                 <Reveal delay={(i % 3) * 0.06} className="flex w-full">
-                  <div className="group w-full rounded-[1.5rem] bg-white/[0.04] p-7 ring-1 ring-white/10 transition-[transform,background-color,box-shadow] duration-300 ring-inset hover:-translate-y-1 hover:bg-white/[0.07] hover:shadow-[0_0_0_1px_rgb(45_155_240/0.45),0_24px_60px_-24px_rgb(45_155_240/0.45)]">
+                  <div className="group w-full rounded-[1.5rem] bg-white/[0.04] p-7 ring-1 ring-white/10 transition-[transform,background-color,box-shadow] duration-300 ring-inset hover:-translate-y-1 hover:bg-white/[0.07] hover:shadow-[0_0_0_1px_rgb(242_106_61/0.45),0_24px_60px_-24px_rgb(242_106_61/0.45)]">
                     <div className="flex items-center justify-between">
-                      <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_10px_20px_-10px_rgb(45_155_240/0.8)] transition-transform duration-300 group-hover:-rotate-6">
+                      <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white shadow-[0_10px_20px_-10px_rgb(242_106_61/0.8)] transition-transform duration-300 group-hover:-rotate-6">
                         <CircleCheck className="size-5" aria-hidden />
                       </span>
                       <span
@@ -285,13 +284,13 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-brand-strong to-ink p-8 text-white sm:p-10">
+            <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-10">
               <div
                 aria-hidden
-                className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-sky/30 blur-3xl"
+                className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-white/5 blur-3xl"
               />
               <span className="grid size-12 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20 ring-inset">
-                <Clock className="size-6 text-sky-200" aria-hidden />
+                <Clock className="size-6 text-sky-soft" aria-hidden />
               </span>
               <h2 className="mt-6 text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-tight font-semibold tracking-tight">
                 {d.stepsTitle}
@@ -348,7 +347,7 @@ export default async function ServicePage({ params }: Props) {
               <details
                 key={f.q}
                 open={i === 0}
-                className="group rounded-[1.25rem] bg-white ring-1 ring-line transition-shadow ring-inset open:shadow-[0_20px_40px_-28px_rgb(19_34_61/0.45)] open:ring-brand/30"
+                className="group rounded-[1.25rem] bg-white ring-1 ring-line transition-shadow ring-inset open:shadow-[0_20px_40px_-28px_rgb(18_19_15/0.45)] open:ring-brand/30"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 p-6 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {f.q}

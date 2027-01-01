@@ -224,7 +224,7 @@ export default async function ArticlePage({ params }: Props) {
                     {service.short}
                   </span>
                   <span className="mt-1 block text-sm text-white/70">{service.tagline}</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-200">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-soft">
                     Hizmeti incele
                     <ArrowUpRight
                       aria-hidden

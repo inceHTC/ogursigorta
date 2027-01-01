@@ -45,11 +45,7 @@ export function Contact({ withHeading = true }: { withHeading?: boolean } = {}) 
           {/* Aksiyonlar */}
           <Reveal className="flex flex-col gap-4">
             <a href={contact.phone.href} className={cn(tile, "bg-ink text-white ring-ink")}>
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-sky/20 blur-3xl"
-              />
-              <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-sky-200 ring-1 ring-white/15 ring-inset">
+              <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-sky-soft ring-1 ring-white/15 ring-inset">
                 <PhoneCall className="size-6" aria-hidden />
               </span>
               <span className="relative min-w-0 flex-1">
@@ -106,7 +102,7 @@ export function Contact({ withHeading = true }: { withHeading?: boolean } = {}) 
           <Reveal delay={0.1}>
             <div className="relative min-h-[36rem] overflow-hidden rounded-[1.75rem] ring-1 ring-line ring-inset sm:min-h-[30rem] lg:h-full">
               <MapEmbed />
-              <div className="absolute inset-x-3 bottom-3 rounded-[1.25rem] bg-white/95 p-5 shadow-[0_24px_48px_-20px_rgb(19_34_61/0.35)] ring-1 ring-ink/5 backdrop-blur sm:inset-x-5 sm:bottom-5 sm:p-6">
+              <div className="absolute inset-x-3 bottom-3 rounded-[1.25rem] bg-white/95 p-5 shadow-[0_24px_48px_-20px_rgb(18_19_15/0.35)] ring-1 ring-ink/5 backdrop-blur sm:inset-x-5 sm:bottom-5 sm:p-6">
                 <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
                   <div className="space-y-3">
                     <p className="flex gap-3">

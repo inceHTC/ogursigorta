@@ -3,41 +3,45 @@
 /*
  * Ogür Sigorta tasarım tokenları
  * ---------------------------------------------------------------
- * Renkler yeni logodan türetildi (lacivert "OGÜR", mavi "SİGORTA").
+ * Palet: krem zemin, neredeyse siyah metin, koyu bölümler ve tek güçlü
+ * vurgu rengi (kiremit turuncusu). Yazı tipi tek aile: Poppins.
  * Tailwind v4'te tokenlar tailwind.config yerine burada, @theme içinde
  * tanımlanır. Örn. --color-ink → `text-ink`, `bg-ink`.
  */
 @theme {
   /* Renk */
-  --color-ink: #13223d; /* logodaki lacivert: başlıklar, koyu yüzeyler */
-  --color-ink-soft: #2a3b58;
-  --color-brand: #1466d6; /* logodaki mavi: birincil aksiyonlar (beyaz üstünde 5.4:1) */
-  --color-brand-strong: #0f52b0; /* hover */
-  --color-sky: #2d9bf0; /* logodaki açık mavi: yalnız dekoratif, metinde kullanma */
-  --color-sky-wash: #e6f1fd;
-  --color-paper: #f4f7fb; /* sayfa zemini */
-  --color-surface: #ffffff;
-  --color-line: #dbe3ed;
-  --color-muted: #51627a; /* ikincil metin (kâğıt üstünde 5.9:1) */
-  --color-stone: #e8e2d6; /* sıcak nötr: harita zemini */
-  --color-stone-deep: #cfc6b4;
+  --color-ink: #12130f; /* neredeyse siyah: başlıklar, koyu bölümler */
+  --color-ink-soft: #2b2c27;
+  --color-brand: #c2370d; /* kiremit turuncusu: birincil aksiyonlar (beyaz üstünde 5.5:1, kremde metin 4.8:1) */
+  --color-brand-strong: #a32d0a; /* hover */
+  --color-sky: #f26a3d; /* açık turuncu: dekoratif ve koyu zeminde vurgu (koyu üstünde 6.3:1) */
+  --color-silver: #c0c3c8; /* logodaki gümüş gri (amblem): hero "güvende" kelimesi */
+  --color-accent: #e5390d; /* canlı vurgu: yalnız birkaç seçili yerde (hero vurgu kelimesi, süreç çizgisi, logo altındaki "Aracılık Hizmetleri") */
+  --color-sky-soft: #ffb59a; /* koyu zeminde vurgu metni */
+  --color-sky-wash: #f7e5dc;
+  --color-paper: #f2f1ec; /* krem: sayfa zemini */
+  --color-surface: #faf9f5; /* kart ve açık bölümler */
+  --color-line: #dedcd3;
+  --color-muted: #5e5d55; /* ikincil metin (kremde 5.9:1) */
+  --color-stone: #e6e3d9; /* sıcak nötr: harita zemini */
+  --color-stone-deep: #cbc6b8;
   --color-whatsapp: #0e7a3f; /* beyaz metinle 5.4:1 */
   --color-whatsapp-strong: #0a6232;
   --color-danger: #b42318;
   --color-success: #067647;
 
   /* Yazı tipi (next/font değişkeni layout.tsx'te atanır) */
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   /* Tip ölçeği (1.25 oranlı, gövde 17px) */
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.65;
-  --text-lead: 1.1875rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-lead: 1.125rem;
   --text-lead--line-height: 1.6;
   --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.25rem);
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.04em;
   --text-h2: clamp(2.25rem, 1.5rem + 3vw, 4rem);
   --text-h2--line-height: 1.04;
   --text-h2--letter-spacing: -0.04em;
@@ -52,14 +56,14 @@
   --container-prose: 42rem;
 
   /* Köşe yarıçapı: hiyerarşiye göre */
-  --radius-control: 0.75rem; /* buton, input */
-  --radius-card: 1.25rem; /* kart */
-  --radius-panel: 2rem; /* büyük paneller */
+  --radius-control: 3px; /* buton, input: keskin */
+  --radius-card: 0.875rem; /* kart */
+  --radius-panel: 0.875rem; /* büyük paneller */
 
   /* Gölge */
-  --shadow-header: 0 1px 0 rgb(19 34 61 / 0.06), 0 8px 24px -12px rgb(19 34 61 / 0.18);
-  --shadow-lift: 0 24px 48px -24px rgb(19 34 61 / 0.35);
-  --shadow-note: 0 18px 40px -18px rgb(19 34 61 / 0.4);
+  --shadow-header: 0 1px 0 rgb(18 19 15 / 0.06), 0 8px 24px -12px rgb(18 19 15 / 0.18);
+  --shadow-lift: 0 24px 48px -24px rgb(18 19 15 / 0.35);
+  --shadow-note: 0 18px 40px -18px rgb(18 19 15 / 0.4);
 
   /* Hareket */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -124,13 +128,21 @@
     scroll-padding-top: 5.5rem;
   }
 
-  /* Hareket azaltma tercihine bakılmaz: animasyonlar herkese gösterilir (müşteri isteği) */
-  html {
-    scroll-behavior: smooth;
+  /* Hareket azaltma tercihine bakılmaz: animasyonlar herkese gösterilir (müşteri isteği).
+     Yumuşak kaydırmayı Lenis yapar; CSS smooth ile çakışmasın. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
-    background: var(--color-surface);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
@@ -230,45 +242,31 @@
 }
 
 /*
- * Hero
- * --s (0→1): sayfa hero yüksekliği kadar kaydırıldıkça. Katmanlar farklı
- * hızlarda kayar (derinlik hissi). JS yazar; sunucuda 0.
+ * Hero (ana sayfa): sabitlenen tam ekran fotoğraf sahneleri.
+ * --p (0→1): aktif sahne içindeki kaydırma ilerlemesi. JS yazar; sunucuda 0.
  */
 .hero {
-  --s: 0;
+  --p: 0;
+  --total: 0;
 }
 .hero-grid {
   background:
-    radial-gradient(60rem 36rem at 85% 10%, rgb(45 155 240 / 0.14), transparent 60%),
-    radial-gradient(40rem 30rem at 0% 100%, rgb(20 102 214 / 0.07), transparent 60%),
-    linear-gradient(to right, rgb(19 34 61 / 0.045) 1px, transparent 1px) 0 0 / 4rem 4rem,
-    linear-gradient(to bottom, rgb(19 34 61 / 0.045) 1px, transparent 1px) 0 0 / 4rem 4rem;
+    linear-gradient(to right, rgb(18 19 15 / 0.045) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(to bottom, rgb(18 19 15 / 0.045) 1px, transparent 1px) 0 0 / 4rem 4rem;
   mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
-.hero-word {
-  background: linear-gradient(100deg, var(--color-brand) 10%, var(--color-sky) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* Gradyan yalnız kutuyu boyar: İ noktası ve alt kuyruklar için pay */
-  padding-top: 0.16em;
-  margin-top: -0.16em;
-  padding-bottom: 0.06em;
+/* "Kaydır" ipucu kaydırmaya başlayınca kaybolur */
+.hero-hint {
+  opacity: calc(1 - var(--total) * 12);
 }
-.hero-layer-a {
-  translate: 0 calc(var(--s) * -3rem);
+/* Aktif fotoğraf sahne boyunca çok hafif yakınlaşır */
+.hero-bg {
+  scale: 1.08;
+  transition: scale 1s var(--ease-out-soft);
 }
-.hero-layer-b {
-  translate: 0 calc(var(--s) * -7rem);
-}
-.hero-layer-c {
-  translate: 0 calc(var(--s) * -9rem);
-}
-.hero-layer-d {
-  translate: 0 calc(var(--s) * -5rem);
-}
-.hero-layer-e {
-  translate: 0 calc(var(--s) * -11rem);
+.hero-scene[data-active] .hero-bg {
+  scale: calc(1.02 + var(--p) * 0.05);
+  transition: scale 0.2s linear;
 }
 
 @keyframes pop {
@@ -283,23 +281,6 @@
 }
 .animate-pop {
   animation: pop 0.9s var(--ease-out-soft) both;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-0.6rem);
-  }
-}
-.hero-float {
-  animation: float 6s ease-in-out 1.4s infinite;
-}
-.hero-float-slow {
-  animation-duration: 7.5s;
-  animation-delay: 2s;
 }
 
 @keyframes step-in {
@@ -439,7 +420,7 @@
     color: #fff;
     box-shadow:
       0 0 0 2px var(--color-brand),
-      0 0 0 8px rgb(20 102 214 / 0.12);
+      0 0 0 8px rgb(194 55 13 / 0.12);
   }
 }
 .process[data-inview] .process-line {
@@ -470,7 +451,7 @@
   animation-direction: reverse;
 }
 .hero-dots {
-  background-image: radial-gradient(rgb(19 34 61 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(18 19 15 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black 20%, transparent 75%);
 }
@@ -600,7 +581,7 @@
 @keyframes offer-best {
   from {
     transform: none;
-    filter: drop-shadow(0 0 0 rgb(20 102 214 / 0));
+    filter: drop-shadow(0 0 0 rgb(6 118 71 / 0));
   }
 }
 @keyframes offer-badge {
@@ -611,7 +592,7 @@
 }
 .offer-best {
   transform: translateY(-0.5rem);
-  filter: drop-shadow(0 12px 14px rgb(20 102 214 / 0.28));
+  filter: drop-shadow(0 12px 14px rgb(6 118 71 / 0.25));
 }
 .offers[data-inview] .offer {
   animation: offer-in 0.55s var(--ease-out-soft) var(--d, 0s) both;
