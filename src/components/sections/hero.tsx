@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { ArrowDown, ArrowRight } from "lucide-react"
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon"
@@ -19,7 +19,7 @@ const N = items.length
 /** Her sahnenin kaydırma payı (ekran yüksekliği cinsinden) */
 const SCENE_SVH = 80
 /** Kaydırma olmadan sahnelerin kendiliğinden geçiş süresi */
-const AUTO_MS = 3500
+const AUTO_MS = 2000
 
 /**
  * Hero: ekrana sabitlenen tam ekran fotoğraf sahneleri.
@@ -39,6 +39,14 @@ export function Hero() {
   const [changed, setChanged] = useState(false)
   /** Hero görünür değilse veya sekme gizliyse otomatik geçiş durur */
   const [paused, setPaused] = useState(false)
+  /** Ziyaretçi görsele basıp durdurdu mu (açıklamayı okumak için); tekrar basınca devam */
+  const [held, setHeld] = useState(false)
+
+  /** Görsele basınca durdur/devam; buton ve linklere basılınca değil */
+  const onStageClick = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("a, button")) return
+    setHeld((h) => !h)
+  }
 
   const show = (i: number) => {
     setIndex(i)
@@ -101,13 +109,13 @@ export function Hero() {
 
   /** Otomatik geçiş: her sahne değişiminde süre baştan başlar */
   useEffect(() => {
-    if (paused) return
+    if (paused || held) return
     const t = window.setTimeout(() => {
       setIndex((index + 1) % N)
       setChanged(true)
     }, AUTO_MS)
     return () => window.clearTimeout(t)
-  }, [index, paused])
+  }, [index, paused, held])
 
   const current = items[index]
 
@@ -118,7 +126,10 @@ export function Hero() {
       className="hero hero-track relative bg-ink"
       style={{ "--extra": (N - 1) * SCENE_SVH } as CSSProperties}
     >
-      <div className="hero-stage sticky top-[4.5rem] overflow-hidden text-white">
+      <div
+        className="hero-stage sticky top-[4.5rem] overflow-hidden text-white"
+        onClick={onStageClick}
+      >
         {/* Fotoğraflar */}
         <div className="absolute inset-0">
           {items.map((it, i) => (
