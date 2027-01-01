@@ -25,7 +25,13 @@ export const hero = {
   facts: ["SEDDK lisanslı acente", "Ücretsiz, bağlayıcı olmayan teklif", "Hasarda birebir takip"],
   /** `image` verilirse hero'da ürün görseli yerine o gösterilir */
   words: [
-    { word: "Aracınız", product: "kasko-trafik", quote: "Kasko teklifiniz" },
+    {
+      word: "Aracınız",
+      product: "kasko-trafik",
+      quote: "Kasko teklifiniz",
+      // Hero eski görselde kalsın; ana sayfa kartı ürünün yeni görselini kullanır
+      image: { src: "/images/kasko.webp", alt: "Ağaçlı bir caddede park etmiş siyah bir sedan" },
+    },
     { word: "Eviniz", product: "dask-konut", quote: "Konut teklifiniz" },
     {
       word: "Sağlığınız",

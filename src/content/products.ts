@@ -44,7 +44,10 @@ export const products: Product[] = [
     description:
       "Aracınızı kaza, hırsızlık ve doğal afetlere karşı koruyan kasko ile zorunlu trafik sigortanızın yenilemesini birlikte takip ederiz.",
     icon: "car",
-    image: { src: "/images/kasko.webp", alt: "Ağaçlı bir caddede park etmiş siyah bir sedan" },
+    image: {
+      src: "/images/kaskoyeni.webp",
+      alt: "Cam cepheli bir binanın önünde park etmiş lacivert bir SUV",
+    },
     detailImage: {
       src: "/images/kasko-trafik.webp",
       alt: "Otoyolda hafif hasarlı bir aracın başında telefonla fotoğraf çeken sürücü ve tutanak dolduran yelekli eksper",
