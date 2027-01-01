@@ -252,7 +252,7 @@ export function Header() {
           id="mobil-menu"
           ref={panelRef}
           hidden={!open}
-          className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white xl:hidden"
+          className="h-[calc(100vh-4.5rem)] overflow-y-auto supports-[height:100dvh]:h-[calc(100dvh-4.5rem)] border-t border-line bg-white xl:hidden"
         >
           <Container className="flex flex-col gap-8 py-8">
             <nav aria-label="Mobil menü">

@@ -259,14 +259,31 @@
 .hero-hint {
   opacity: calc(1 - var(--total) * 12);
 }
-/* Aktif fotoğraf sahne boyunca çok hafif yakınlaşır */
+/* Bölüm boyu ve sabit sahne: svh desteklemeyen eski tarayıcılarda (iOS < 15.4,
+   Chrome < 108, Samsung Internet < 21) vh'ye düşer. --extra: ek sahne payı (svh) */
+.hero-track {
+  height: calc(100svh + var(--extra, 0) * 1svh);
+}
+.hero-stage {
+  height: calc(100svh - 4.5rem);
+}
+@supports not (height: 100svh) {
+  .hero-track {
+    height: calc(100vh + var(--extra, 0) * 1vh);
+  }
+  .hero-stage {
+    height: calc(100vh - 4.5rem);
+  }
+}
+/* Aktif fotoğraf sahne boyunca çok hafif yakınlaşır.
+   Ayrı `scale` özelliği eski iOS/Chrome'da yok; transform kullanılır. */
 .hero-bg {
-  scale: 1.08;
-  transition: scale 1s var(--ease-out-soft);
+  transform: scale(1.08);
+  transition: transform 1s var(--ease-out-soft);
 }
 .hero-scene[data-active] .hero-bg {
-  scale: calc(1.02 + var(--p) * 0.05);
-  transition: scale 0.2s linear;
+  transform: scale(calc(1.02 + var(--p) * 0.05));
+  transition: transform 0.2s linear;
 }
 
 @keyframes pop {
@@ -467,11 +484,13 @@
   animation: draw-clip 1s var(--ease-out-soft) 0.8s both;
 }
 
+/* Bu bölümdeki animasyonlar ayrı `scale`/`translate` yerine transform kullanır:
+   eski iOS (< 14.5) ve Chrome (< 104) ayrı özellikleri tanımaz. */
 /* Nasıl Çalışıyoruz 3. adım: kâğıt poliçe (görününce: kayar, dolar, imzalanır, mühürlenir) */
 @keyframes policy-in {
   from {
     opacity: 0;
-    translate: 0 1.5rem;
+    transform: translateY(1.5rem);
   }
 }
 @keyframes policy-line {
@@ -487,15 +506,15 @@
 @keyframes policy-stamp {
   0% {
     opacity: 0;
-    scale: 1.8;
+    transform: scale(1.8);
   }
   60% {
     opacity: 1;
-    scale: 0.92;
+    transform: scale(0.92);
   }
   100% {
     opacity: 1;
-    scale: 1;
+    transform: none;
   }
 }
 .policy-sign {
@@ -519,8 +538,7 @@
 @keyframes chat-pop {
   from {
     opacity: 0;
-    scale: 0.85;
-    translate: 0 0.4rem;
+    transform: translateY(0.4rem) scale(0.85);
   }
 }
 @keyframes chat-typing {
@@ -536,11 +554,11 @@
 @keyframes chat-dot {
   0%,
   100% {
-    translate: 0 0;
+    transform: none;
     opacity: 0.5;
   }
   50% {
-    translate: 0 -2px;
+    transform: translateY(-2px);
     opacity: 1;
   }
 }
@@ -570,7 +588,7 @@
 @keyframes offer-in {
   from {
     opacity: 0;
-    translate: 0 1rem;
+    transform: translateY(1rem);
   }
 }
 @keyframes offer-bar {
@@ -580,18 +598,19 @@
 }
 @keyframes offer-best {
   from {
-    transform: none;
+    top: 0;
     filter: drop-shadow(0 0 0 rgb(6 118 71 / 0));
   }
 }
 @keyframes offer-badge {
   from {
     opacity: 0;
-    scale: 0.6;
+    transform: scale(0.6);
   }
 }
+/* Kaldırma `top` ile: giriş animasyonu (offer-in) transform'u kullanır, çakışmasın */
 .offer-best {
-  transform: translateY(-0.5rem);
+  top: -0.5rem;
   filter: drop-shadow(0 12px 14px rgb(6 118 71 / 0.25));
 }
 .offers[data-inview] .offer {

@@ -107,7 +107,7 @@ const websiteLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${poppins.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col font-sans">
+      <body className="flex min-h-screen flex-col supports-[height:100dvh]:min-h-dvh font-sans">
         <JsonLd data={jsonLd} />
         <JsonLd data={websiteLd} />
         <Header />

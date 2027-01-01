@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { ArrowDown, ArrowRight } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon"
@@ -19,7 +19,7 @@ const N = items.length
 /** Her sahnenin kaydırma payı (ekran yüksekliği cinsinden) */
 const SCENE_SVH = 80
 /** Kaydırma olmadan sahnelerin kendiliğinden geçiş süresi */
-const AUTO_MS = 5000
+const AUTO_MS = 3500
 
 /**
  * Hero: ekrana sabitlenen tam ekran fotoğraf sahneleri.
@@ -115,10 +115,10 @@ export function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-baslik"
-      className="hero relative bg-ink"
-      style={{ height: `calc(100svh + ${(N - 1) * SCENE_SVH}svh)` }}
+      className="hero hero-track relative bg-ink"
+      style={{ "--extra": (N - 1) * SCENE_SVH } as CSSProperties}
     >
-      <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] overflow-hidden text-white">
+      <div className="hero-stage sticky top-[4.5rem] overflow-hidden text-white">
         {/* Fotoğraflar */}
         <div className="absolute inset-0">
           {items.map((it, i) => (
